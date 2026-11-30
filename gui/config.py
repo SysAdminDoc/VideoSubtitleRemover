@@ -27,6 +27,7 @@ from backend.config_schema import (
 from backend.failure_reason import normalize_failure_reason
 from backend.region_keyframes import normalize_region_keyframe_tracks
 from backend.mask_corrections import normalize_mask_correction_list
+from backend.platform_paths import app_data_dir, migrate_legacy_home_data_dir
 from gui.state_lock import state_file_lock
 from gui.theme import Theme, normalize_text_scale_percent
 
@@ -139,7 +140,8 @@ APP_NAME = "Video Subtitle Remover Pro"
 APP_VERSION = "3.42.0"
 APP_AUTHOR = "SysAdminDoc"
 
-LOG_DIR = Path(os.environ.get("APPDATA", Path.home())) / "VideoSubtitleRemoverPro"
+migrate_legacy_home_data_dir()
+LOG_DIR = app_data_dir()
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 LOG_FILE = LOG_DIR / "vsr_pro.log"
 SETTINGS_FILE = LOG_DIR / "settings.json"

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-import os
 import threading
 from datetime import datetime
 from pathlib import Path
@@ -30,6 +29,7 @@ from gui.dialog_layout import (
 )
 from backend.ffmpeg_profiles import ffmpeg_profile_entries
 from backend.i18n import N_, ntr, tr
+from backend.platform_paths import open_path
 from backend.model_downloads import installed_backend_status
 
 logger = logging.getLogger(__name__)
@@ -201,14 +201,14 @@ class SupportControllerMixin:
             self._update_status(tr("The log file is not available yet"), "warning")
             return
         try:
-            os.startfile(str(LOG_FILE))
+            open_path(str(LOG_FILE))
             self._update_status(tr("Opened the log file"), "info")
         except Exception:
             self._update_status(tr("The log file could not be opened"), "warning")
 
     def _open_settings_folder(self):
         try:
-            os.startfile(str(LOG_DIR))
+            open_path(str(LOG_DIR))
             self._update_status(tr("Opened the settings folder"), "info")
         except Exception:
             self._update_status(tr("The settings folder could not be opened"), "warning")

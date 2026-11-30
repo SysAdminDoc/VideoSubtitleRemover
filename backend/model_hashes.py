@@ -25,9 +25,10 @@ from __future__ import annotations
 
 import hashlib
 import logging
-import os
 from pathlib import Path
 from typing import Dict, Optional
+
+from backend.platform_paths import app_data_dir
 
 logger = logging.getLogger(__name__)
 
@@ -202,7 +203,5 @@ def candidate_weight_dirs() -> list:
     # simple-lama-inpainting expanded cache
     candidates.append(home / ".cache" / "simple_lama")
     # Per-app cache
-    appdata = os.environ.get("APPDATA")
-    if appdata:
-        candidates.append(Path(appdata) / "VideoSubtitleRemoverPro" / "models")
+    candidates.append(app_data_dir() / "models")
     return [c for c in candidates if c.exists()]

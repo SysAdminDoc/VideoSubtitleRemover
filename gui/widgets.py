@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import os
 import queue
 import sys
 from datetime import datetime
@@ -14,6 +13,7 @@ from pathlib import Path
 from typing import Any, Callable, List, Optional, Tuple
 
 from backend.i18n import tr
+from backend.platform_paths import open_path
 from gui.direction import no_mirror
 from gui.theme import (
     Theme,
@@ -25,6 +25,7 @@ from gui.theme import (
 )
 from gui.config import ProcessingStatus, QueueItem, status_ui
 from gui.utils import (
+    bind_context_menu,
     desktop_bounds,
     IMAGE_EXTENSIONS,
     SUPPORTED_EXTENSIONS,
@@ -2057,7 +2058,7 @@ class DragDropFrame(tk.Frame):
 
         # Bind click (left = files, right = folder)
         self.bind("<Button-1>", self._on_click)
-        self.bind("<Button-3>", self._on_right_click)
+        bind_context_menu(self, self._on_right_click)
         self.bind("<Enter>", self._on_enter, add="+")
         self.bind("<Leave>", self._on_leave, add="+")
         self.bind("<FocusIn>", self._on_focus_in, add="+")
@@ -2066,7 +2067,7 @@ class DragDropFrame(tk.Frame):
         self.bind("<space>", lambda e: self._open_file_dialog())
         for child in (inner, glyph, main_text, sub_text, support_text):
             child.bind("<Button-1>", self._on_click)
-            child.bind("<Button-3>", self._on_right_click)
+            bind_context_menu(child, self._on_right_click)
             child.bind("<Enter>", self._on_enter, add="+")
             child.bind("<Leave>", self._on_leave, add="+")
 
@@ -2305,7 +2306,7 @@ class QueueItemWidget(tk.Frame):
             widget.bind("<Enter>", self._on_enter, add="+")
             widget.bind("<Leave>", self._on_leave, add="+")
             widget.bind("<Button-1>", self._on_card_click, add="+")
-            widget.bind("<Button-3>", self._on_context_menu, add="+")
+            bind_context_menu(widget, self._on_context_menu, add="+")
         self.bind("<FocusIn>", self._on_focus_in, add="+")
         self.bind("<FocusOut>", self._on_focus_out, add="+")
         self.bind("<Return>", self._on_card_activate, add="+")
@@ -2466,7 +2467,7 @@ class QueueItemWidget(tk.Frame):
         """Open the folder containing the output in Explorer."""
         if self.item.status == ProcessingStatus.COMPLETE and Path(self.item.output_path).exists():
             try:
-                os.startfile(str(Path(self.item.output_path).parent))
+                open_path(str(Path(self.item.output_path).parent))
             except Exception as exc:
                 logger.warning(f"Could not open output folder: {exc}")
 
@@ -2568,7 +2569,7 @@ class QueueItemWidget(tk.Frame):
         """Open the output file if processing is complete."""
         if self.item.status == ProcessingStatus.COMPLETE and Path(self.item.output_path).exists():
             try:
-                os.startfile(self.item.output_path)
+                open_path(self.item.output_path)
             except Exception:
                 pass
 
@@ -2608,7 +2609,7 @@ class QueueItemWidget(tk.Frame):
         if path is None:
             return
         try:
-            os.startfile(str(path))
+            open_path(str(path))
         except Exception:
             pass
 

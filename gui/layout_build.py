@@ -20,6 +20,7 @@ from gui.config import (
 )
 from gui.utils import (
     _build_language_list,
+    bind_context_menu,
 )
 from gui.widgets import (
     Tooltip, ModernButton, ModernProgressBar, ModernToggle,
@@ -2107,8 +2108,8 @@ class LayoutBuildMixin:
             "<B1-Motion>", self._on_preview_region_drag, add="+")
         self._preview_label.bind(
             "<ButtonRelease-1>", self._on_preview_region_release, add="+")
-        self._preview_label.bind(
-            "<Button-3>", self._open_preview_tools_menu, add="+")
+        bind_context_menu(
+            self._preview_label, self._open_preview_tools_menu, add="+")
         self._preview_label.bind(
             "<Shift-F10>", self._open_preview_tools_menu, add="+")
         self._preview_label.bind(

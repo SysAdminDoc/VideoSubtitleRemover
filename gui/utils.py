@@ -186,6 +186,30 @@ def desktop_bounds(primary_w: int, primary_h: int) -> tuple:
     return (0, 0, int(primary_w), int(primary_h))
 
 
+def context_menu_sequences(platform: Optional[str] = None,
+                           tk_version: Optional[float] = None) -> tuple:
+    """Mouse events that mean "open the context menu" on this platform.
+
+    Aqua Tk before 8.7 reports the secondary button as Button-2 (Button-3 is
+    the middle button there), so a Button-3 binding never fires on a Mac.
+    Control-click is the one-button equivalent. Tk 8.7 and 9 renumbered Aqua
+    to match the other platforms.
+    """
+    platform = platform or sys.platform
+    if platform != "darwin":
+        return ("<Button-3>",)
+    if tk_version is None:
+        tk_version = float(getattr(tk, "TkVersion", 8.6) or 8.6)
+    secondary = "<Button-2>" if float(tk_version) < 8.7 else "<Button-3>"
+    return (secondary, "<Control-Button-1>")
+
+
+def bind_context_menu(widget, callback, add: Optional[str] = None) -> None:
+    """Bind ``callback`` to every context-menu gesture this platform uses."""
+    for sequence in context_menu_sequences():
+        widget.bind(sequence, callback, add=add)
+
+
 UI_DISPATCH_INTERVAL_MS = 16
 UI_DISPATCH_BATCH_SIZE = 128
 

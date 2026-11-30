@@ -30,6 +30,12 @@ All notable changes to VideoSubtitleRemover will be documented in this file.
 
 - Both Whisper fallback backends transcribe on Windows again. The FFmpeg filter lost the model path at the drive colon and used the wrong option name, and faster-whisper tripped over newer PyAV releases and could pick a GPU it couldn't use, then hang on the next call.
 
+- On macOS and Linux, settings and the log went to `~/VideoSubtitleRemoverPro` while caches, presets and the support bundle used `~/.config/VideoSubtitleRemoverPro`, so a support bundle never held the log. Everything lives under `~/.config` now, and an existing folder moves over the first time the app starts.
+
+- Opening a folder or file from the app (output folder, logs, reports) crashed on macOS and Linux because it used a Windows-only call. It opens in Finder or the desktop's file manager now. Right-click menus also work on a Mac, with a two-finger click or Control-click.
+
+- `setup.py` said videos would still work without FFmpeg, which stopped being true when decoding moved to FFmpeg. It now says videos need it and gives the install command for your system: winget on Windows, Homebrew on a Mac, your package manager on Linux.
+
 - `scripts/generate_cli_reference.py` no longer reports drift on a normal checkout. README.md is stored with Windows line endings and the generator spliced its tables in with Unix ones, so the check failed even when every table matched.
 
 ## [3.42.0] - 2026-09-12

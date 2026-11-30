@@ -1,0 +1,80 @@
+name: macOS check
+
+# Started by hand only (Actions tab, or `gh workflow run macos-check.yml`).
+# It installs from source the way the README tells Mac users to, removes the
+# subtitles from a test clip, runs the tests, and screenshots the window.
+# Nothing here builds, signs or publishes a release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apple-silicon:
+    runs-on: macos-15
+    timeout-minutes: 75
+    env:
+      EVIDENCE: ${{ github.workspace }}/macos-evidence
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install FFmpeg
+        run: |
+          brew install ffmpeg
+          mkdir -p "$EVIDENCE"
+          { sw_vers; uname -m; python3 --version; ffmpeg -version | head -1; } | tee "$EVIDENCE/system.txt"
+
+      - name: Install with setup.py (CPU profile)
+        run: python3 setup.py --profile cpu 2>&1 | tee "$EVIDENCE/setup.log"
+
+      - name: Verify the installed profile
+        run: venv/bin/python -m backend.dependency_profiles verify --profile cpu 2>&1 | tee "$EVIDENCE/verify.log"
+
+      - name: Remove the subtitles from a test clip
+        run: |
+          set -o pipefail
+          venv/bin/python -m backend.processor \
+            -i tests/clips/static_dialogue.mkv \
+            -o "$EVIDENCE/static_dialogue_clean.mp4" --gpu -1 2>&1 | tee "$EVIDENCE/cli.log"
+          ffprobe -v error -count_frames -select_streams v:0 \
+            -show_entries stream=codec_name,pix_fmt,width,height,nb_read_frames \
+            -of default=noprint_wrappers=1 "$EVIDENCE/static_dialogue_clean.mp4" | tee "$EVIDENCE/output_probe.txt"
+          ffmpeg -v error -ss 1 -i "$EVIDENCE/static_dialogue_clean.mp4" -frames:v 1 "$EVIDENCE/output_frame.png"
+
+      - name: Platform tests
+        run: |
+          venv/bin/python -m pip install pytest
+          venv/bin/python -m pytest -q tests/test_platform_paths.py tests/test_setup_bootstrap.py
+
+      - name: Launch the window and capture it
+        run: |
+          venv/bin/python VideoSubtitleRemover.py > "$EVIDENCE/gui_stdout.log" 2>&1 &
+          gui=$!
+          sleep 40
+          screencapture -x "$EVIDENCE/gui.png" || true
+          if kill -0 "$gui" 2>/dev/null; then
+            echo "window process still running after 40 s" | tee "$EVIDENCE/gui_status.txt"
+            kill "$gui"
+          else
+            wait "$gui"; echo "window process exited early with $?" | tee "$EVIDENCE/gui_status.txt"
+            exit 1
+          fi
+          cp ~/.config/VideoSubtitleRemoverPro/vsr_pro.log "$EVIDENCE/" 2>/dev/null || true
+
+      - name: Whole test suite (report only)
+        continue-on-error: true
+        run: |
+          venv/bin/python -m pytest tests -q -p no:cacheprovider \
+            --junitxml="$EVIDENCE/suite.xml" > "$EVIDENCE/suite.log" 2>&1
+          tail -40 "$EVIDENCE/suite.log"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-evidence
+          path: macos-evidence/

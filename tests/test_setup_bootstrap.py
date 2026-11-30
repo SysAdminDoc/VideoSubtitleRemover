@@ -464,6 +464,7 @@ class PythonCudaWheelGuardTests(unittest.TestCase):
             "Run_VSR_Pro.bat",
             "Run_VSR_Pro_Debug.bat",
             "Run_VSR_Pro.ps1",
+            "Run_VSR_Pro.command",
         ]
         tracked = {
             name: (root / name).read_text(encoding="utf-8")
@@ -478,6 +479,12 @@ class PythonCudaWheelGuardTests(unittest.TestCase):
                 for name in launchers:
                     generated = Path(name).read_text(encoding="utf-8")
                     self.assertEqual(generated, tracked[name], name)
+                # A CR anywhere breaks the shebang on macOS and Linux.
+                posix = Path("Run_VSR_Pro.command").read_bytes()
+                self.assertNotIn(b"\r", posix)
+                self.assertTrue(posix.startswith(b"#!/bin/sh\n"))
+                if os.name != "nt":
+                    self.assertTrue(os.access("Run_VSR_Pro.command", os.X_OK))
             finally:
                 os.chdir(old_cwd)
 

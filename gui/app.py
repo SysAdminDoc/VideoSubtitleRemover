@@ -63,6 +63,7 @@ from backend.ffmpeg_profiles import (
 from backend.model_downloads import installed_backend_status
 from backend.failure_reason import normalize_failure_reason
 from backend.i18n import N_, bind_locale, ntr, tr
+from backend.platform_paths import open_path
 from backend.region_keyframes import (
     normalize_region_keyframe_tracks,
     region_shapes_at,
@@ -2655,7 +2656,7 @@ class VideoSubtitleRemoverApp(
         if target:
             output_dir = str(Path(target.output_path).parent)
             try:
-                os.startfile(output_dir)
+                open_path(output_dir)
                 self._update_status(N_("Opened the output folder"), "info")
             except Exception:
                 logger.warning(f"Could not open folder: {output_dir}")

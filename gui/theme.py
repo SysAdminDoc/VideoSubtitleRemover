@@ -98,8 +98,11 @@ class Theme:
     PROGRESS_FILL = BLUE_PRIMARY
 
     # Typography
-    FONT_FAMILY = "Segoe UI"
-    FONT_MONO = "Consolas"
+    # Segoe UI and Consolas ship only with Windows. Aqua Tk substitutes a
+    # proportional face for a missing mono family, which misaligns the log
+    # and coordinate fields, so macOS gets its own always-installed pair.
+    FONT_FAMILY = "Helvetica Neue" if sys.platform == "darwin" else "Segoe UI"
+    FONT_MONO = "Menlo" if sys.platform == "darwin" else "Consolas"
     RTL_LAYOUT = False
 
     # Size tokens

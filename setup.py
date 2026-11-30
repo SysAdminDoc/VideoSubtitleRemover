@@ -63,6 +63,44 @@ SETUP_REPORT_PATH = Path("venv/.vsr-setup-report.json")
 PROFILE_VERIFY_REPORT_PATH = Path("venv/.vsr-profile-verification.json")
 PROFILE_VERIFY_TIMEOUT_SECONDS = 300
 _ACTIVE_SETUP_PROFILE = "auto"
+POSIX_LAUNCHER = "Run_VSR_Pro.command"
+POSIX_LAUNCHER_CONTENT = '''#!/bin/sh
+# Video Subtitle Remover Pro launcher for macOS and Linux.
+# Double-click it in Finder, or run ./Run_VSR_Pro.command from a terminal.
+cd "$(dirname "$0")" || exit 1
+
+PYTHON="${VSR_PYTHON:-python3}"
+if ! command -v "$PYTHON" >/dev/null 2>&1; then
+    echo "Python 3.11 or newer is required: https://www.python.org/downloads/"
+    exit 1
+fi
+
+repair=0
+if [ ! -x venv/bin/python ]; then
+    repair=1
+elif ! venv/bin/python -m backend.dependency_profiles verify >/dev/null 2>&1; then
+    repair=1
+fi
+
+if [ "$repair" = "1" ]; then
+    echo "Runtime setup or repair required."
+    echo "Preparing the runtime and dependencies without prompts..."
+    if ! "$PYTHON" setup.py --repair; then
+        echo "Setup did not complete. Review the messages above, then try again."
+        exit 1
+    fi
+fi
+
+if ! venv/bin/python -c "import tkinter" >/dev/null 2>&1; then
+    echo "This Python has no Tk, which the window needs."
+    echo "Install Python from python.org, or with Homebrew: brew install python-tk"
+    echo "Then delete the venv folder and run this launcher again."
+    exit 1
+fi
+
+echo "Launching Video Subtitle Remover Pro..."
+exec venv/bin/python VideoSubtitleRemover.py "$@"
+'''
 
 
 def _setup_progress_path():
@@ -825,10 +863,19 @@ def check_ffmpeg():
         pass
     
     print(f"{Colors.YELLOW}  [WARN] FFmpeg not found{Colors.END}")
-    print(f"    Audio preservation requires FFmpeg.")
-    print(f"    Download from: https://ffmpeg.org/download.html")
-    print(f"    Or install with: winget install ffmpeg")
+    print(f"    Videos can't be read or written without FFmpeg; still images still work.")
+    print(f"    {ffmpeg_install_hint()}")
     return False
+
+
+def ffmpeg_install_hint(system_name=None):
+    """One line telling this platform's user how to get FFmpeg."""
+    system_name = system_name or platform.system()
+    if system_name == "Darwin":
+        return "Install with Homebrew: brew install ffmpeg"
+    if system_name == "Windows":
+        return "Install with: winget install ffmpeg (or https://ffmpeg.org/download.html)"
+    return "Install it with your package manager, for example: sudo apt install ffmpeg"
 
 
 def create_launcher():
@@ -1042,9 +1089,20 @@ exit 1
     with open("Run_VSR_Pro.ps1", "w") as f:
         f.write(ps_content)
 
+    # macOS and Linux. Written with LF endings whatever the host, because a
+    # CR on the shebang line makes the shell refuse the whole file, and
+    # marked executable so Finder runs it on a double-click.
+    with open(POSIX_LAUNCHER, "w", newline="\n") as f:
+        f.write(POSIX_LAUNCHER_CONTENT)
+    try:
+        os.chmod(POSIX_LAUNCHER, 0o755)
+    except OSError:
+        pass
+
     print(f"  [OK] Created Run_VSR_Pro.bat")
     print(f"  [OK] Created Run_VSR_Pro_Debug.bat")
     print(f"  [OK] Created Run_VSR_Pro.ps1")
+    print(f"  [OK] Created {POSIX_LAUNCHER}")
 
 
 def parse_setup_args(argv=None):
@@ -1216,10 +1274,14 @@ def main(argv=None):
     print(f"\n  Verified profile: {Colors.BOLD}{profile_name}{Colors.END}")
     print(f"  Setup report: {Colors.BOLD}{SETUP_REPORT_PATH}{Colors.END}")
     print(f"\n  To run the application:")
-    print(f"    * Double-click: {Colors.BOLD}Run_VSR_Pro.bat{Colors.END}")
-    print(f"    * Troubleshooting: {Colors.BOLD}Run_VSR_Pro_Debug.bat{Colors.END}")
-    print(f"    * PowerShell: {Colors.BOLD}.\\Run_VSR_Pro.ps1{Colors.END}")
-    print(f"    * Or run: {Colors.BOLD}python VideoSubtitleRemover.py{Colors.END}")
+    if platform.system() == "Windows":
+        print(f"    * Double-click: {Colors.BOLD}Run_VSR_Pro.bat{Colors.END}")
+        print(f"    * Troubleshooting: {Colors.BOLD}Run_VSR_Pro_Debug.bat{Colors.END}")
+        print(f"    * PowerShell: {Colors.BOLD}.\\Run_VSR_Pro.ps1{Colors.END}")
+        print(f"    * Or run: {Colors.BOLD}python VideoSubtitleRemover.py{Colors.END}")
+    else:
+        print(f"    * Double-click in Finder, or run: {Colors.BOLD}./{POSIX_LAUNCHER}{Colors.END}")
+        print(f"    * Or run: {Colors.BOLD}venv/bin/python VideoSubtitleRemover.py{Colors.END}")
     print(f"\n  GPU Mode: ", end="")
     
     if gpu_info["nvidia"] and gpu_info.get("cuda_disabled_by_python"):
@@ -1231,7 +1293,7 @@ def main(argv=None):
     else:
         print(f"{Colors.YELLOW}CPU (slower){Colors.END}")
     if not ffmpeg_ok:
-        print(f"\n  {Colors.YELLOW}FFmpeg is still missing.{Colors.END} Video outputs will work, but audio preservation stays unavailable until FFmpeg is installed.")
+        print(f"\n  {Colors.YELLOW}FFmpeg is still missing.{Colors.END} Still images will work, but videos can't be processed until FFmpeg is installed. {ffmpeg_install_hint()}")
     return 0
 
 

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-import os
 from datetime import datetime
 from pathlib import Path
 from typing import Any, List, Optional, Protocol
@@ -24,6 +23,7 @@ from gui.widgets import (
 )
 from gui.failure_copy import MSG_READY_RETRY
 from backend.i18n import N_, ntr, tr
+from backend.platform_paths import open_path
 
 logger = logging.getLogger(__name__)
 
@@ -606,7 +606,7 @@ class QualityReviewControllerMixin:
         for path in candidates:
             if path and Path(path).exists():
                 try:
-                    os.startfile(str(path))
+                    open_path(str(path))
                     self._update_status(
                         tr("Opened quality review for {name}{stage}").format(
                             name=record.get("output_name", "output"),
@@ -815,7 +815,7 @@ class QualityReviewControllerMixin:
         if path is None:
             return False
         try:
-            os.startfile(str(path))
+            open_path(str(path))
             return True
         except Exception:
             logger.warning("Could not open batch report", exc_info=True)

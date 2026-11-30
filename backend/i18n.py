@@ -29,6 +29,8 @@ import sys
 from pathlib import Path
 from typing import Optional
 
+from backend.platform_paths import app_data_dir
+
 logger = logging.getLogger(__name__)
 
 DOMAIN = "vsr"
@@ -76,9 +78,7 @@ def _candidate_locale_dirs() -> list:
     candidates.append(bundle_root / "locale")
     if bundle_root != here:
         candidates.append(here / "locale")
-    appdata = os.environ.get("APPDATA")
-    if appdata:
-        candidates.append(Path(appdata) / "VideoSubtitleRemoverPro" / "locale")
+    candidates.append(app_data_dir() / "locale")
     unique = []
     seen = set()
     for candidate in candidates:

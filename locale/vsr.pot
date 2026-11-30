@@ -12,11 +12,11 @@ msgstr ""
 msgid "   -   about {eta} left"
 msgstr ""
 
-#: gui/app.py:1448
+#: gui/app.py:1449
 msgid " (setup needed)"
 msgstr ""
 
-#: gui/utils.py:678
+#: gui/utils.py:702
 msgid " across {count} sampled frame"
 msgid_plural " across {count} sampled frames"
 msgstr[0] ""
@@ -34,17 +34,17 @@ msgstr ""
 msgid "(no readable text)"
 msgstr ""
 
-#: gui/app.py:2925
+#: gui/app.py:2926
 msgid "...and {n} more queued item."
 msgid_plural "...and {n} more queued items."
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/layout_build.py:1550
+#: gui/layout_build.py:1551
 msgid "0 cleans every frame. Values above 1 clean fewer frames and recreate the gaps when Practical-RIFE is installed. Stride 3 can reduce inpaint calls by up to about 67%."
 msgstr ""
 
-#: gui/layout_build.py:1442
+#: gui/layout_build.py:1443
 msgid "0 uses the full clip"
 msgstr ""
 
@@ -64,11 +64,11 @@ msgstr ""
 msgid "; would fall back to normal inpainting"
 msgstr ""
 
-#: gui/app.py:401
+#: gui/app.py:402
 msgid "A batch is still running."
 msgstr ""
 
-#: gui/app.py:2110
+#: gui/app.py:2111
 msgid "A folder scan is already running"
 msgstr ""
 
@@ -100,11 +100,11 @@ msgstr ""
 msgid "ACTIVITY"
 msgstr ""
 
-#: gui/layout_build.py:1389
+#: gui/layout_build.py:1390
 msgid "ASS style override"
 msgstr ""
 
-#: gui/app.py:1654 gui/layout_build.py:2635 gui/layout_responsive.py:457 gui/support_controller.py:165
+#: gui/app.py:1655 gui/layout_build.py:2636 gui/layout_responsive.py:457 gui/support_controller.py:165
 msgid "Activity"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgstr ""
 msgid "Activity log cleared"
 msgstr ""
 
-#: gui/layout_build.py:943
+#: gui/layout_build.py:944
 msgid "Adaptive edge padding"
 msgstr ""
 
@@ -128,15 +128,15 @@ msgstr ""
 msgid "Add at least two keyframes before saving a motion track"
 msgstr ""
 
-#: gui/widgets.py:2016 gui/widgets.py:2113
+#: gui/widgets.py:2017 gui/widgets.py:2114
 msgid "Add files to the queue"
 msgstr ""
 
-#: gui/layout_build.py:2629
+#: gui/layout_build.py:2630
 msgid "Add files, review a sample frame, then start."
 msgstr ""
 
-#: gui/layout_build.py:2472 gui/widgets.py:2015
+#: gui/layout_build.py:2473 gui/widgets.py:2016
 msgid "Add media"
 msgstr ""
 
@@ -144,15 +144,15 @@ msgstr ""
 msgid "Add media to the queue before starting a batch"
 msgstr ""
 
-#: gui/app.py:1109
+#: gui/app.py:1110
 msgid "Add media to the queue before starting."
 msgstr ""
 
-#: gui/layout_build.py:2191
+#: gui/layout_build.py:2192
 msgid "Add media, then select a queue item to enable preview tools."
 msgstr ""
 
-#: gui/layout_build.py:948
+#: gui/layout_build.py:949
 msgid "Add more padding around uncertain text detections while keeping confident detections tight. Helps catch faint edges."
 msgstr ""
 
@@ -168,7 +168,7 @@ msgstr ""
 msgid "Add to mask"
 msgstr ""
 
-#: gui/layout_build.py:386
+#: gui/layout_build.py:387
 msgid "Add video or image files"
 msgstr ""
 
@@ -176,35 +176,35 @@ msgstr ""
 msgid "Added motion keyframe at {seconds:.3f} seconds"
 msgstr ""
 
-#: gui/app.py:2161
+#: gui/app.py:2162
 msgid "Adding files... {done} of {total}"
 msgstr ""
 
-#: gui/layout_build.py:1101
+#: gui/layout_build.py:1102
 msgid "Adjust how many frames are processed together to fit available GPU memory. Recommended for 4K video."
 msgstr ""
 
-#: gui/layout_build.py:2266
+#: gui/layout_build.py:2267
 msgid "Adjust the cached detection without running OCR again."
 msgstr ""
 
-#: gui/layout_build.py:1791
+#: gui/layout_build.py:1792
 msgid "Advanced"
 msgstr ""
 
-#: gui/layout_build.py:1905 gui/settings_controller.py:153
+#: gui/layout_build.py:1906 gui/settings_controller.py:153
 msgid "Advanced settings"
 msgstr ""
 
-#: gui/layout_build.py:985
+#: gui/layout_build.py:986
 msgid "After global alignment, use dense optical flow to absorb residual parallax. Slower, but useful for moving foregrounds."
 msgstr ""
 
-#: gui/layout_build.py:598
+#: gui/layout_build.py:599
 msgid "Algorithm"
 msgstr ""
 
-#: gui/layout_build.py:970
+#: gui/layout_build.py:971
 msgid "Align global camera motion before background recovery"
 msgstr ""
 
@@ -212,15 +212,15 @@ msgstr ""
 msgid "Alignment"
 msgstr ""
 
-#: gui/widgets.py:2151
+#: gui/widgets.py:2152
 msgid "All Files"
 msgstr ""
 
-#: gui/app.py:2720 gui/region_controller.py:109 gui/widgets.py:2148
+#: gui/app.py:2721 gui/region_controller.py:109 gui/widgets.py:2149
 msgid "All Supported"
 msgstr ""
 
-#: gui/app.py:2329 gui/region_controller.py:1442 gui/settings_controller.py:314 gui/settings_controller.py:351 gui/settings_controller.py:376 gui/settings_controller.py:408 gui/settings_controller.py:439 gui/settings_controller.py:463 gui/support_controller.py:302 gui/support_controller.py:380 gui/support_controller.py:424
+#: gui/app.py:2330 gui/region_controller.py:1442 gui/settings_controller.py:314 gui/settings_controller.py:351 gui/settings_controller.py:376 gui/settings_controller.py:408 gui/settings_controller.py:439 gui/settings_controller.py:463 gui/support_controller.py:302 gui/support_controller.py:380 gui/support_controller.py:424
 msgid "All files"
 msgstr ""
 
@@ -228,15 +228,15 @@ msgstr ""
 msgid "All tracks marked for removal; nothing was excluded"
 msgstr ""
 
-#: gui/layout_build.py:1673
+#: gui/layout_build.py:1674
 msgid "Alternative palette tuned for low-vision users. Persists across sessions."
 msgstr ""
 
-#: gui/utils.py:526
+#: gui/utils.py:550
 msgid "An FFmpeg was found but it did not run, so videos can't be read. Reinstall it from a stable {floor} or newer release build. Still images work without it."
 msgstr ""
 
-#: gui/app.py:2632 gui/layout_build.py:2620
+#: gui/app.py:2633 gui/layout_build.py:2621
 msgid "Application status"
 msgstr ""
 
@@ -264,15 +264,15 @@ msgstr ""
 msgid "Auto-create an output folder beside each source"
 msgstr ""
 
-#: gui/layout_build.py:960
+#: gui/layout_build.py:961
 msgid "Auto-detect subtitle band on load"
 msgstr ""
 
-#: gui/layout_build.py:698
+#: gui/layout_build.py:699
 msgid "Auto-detect the subtitle language from a sample frame."
 msgstr ""
 
-#: gui/app.py:1433 gui/app.py:1504 gui/layout_build.py:193
+#: gui/app.py:1434 gui/app.py:1505 gui/layout_build.py:194
 msgid "Automatic"
 msgstr ""
 
@@ -280,7 +280,7 @@ msgstr ""
 msgid "Automatic detection is active; your saved manual regions are still available"
 msgstr ""
 
-#: gui/layout_build.py:1112
+#: gui/layout_build.py:1113
 msgid "Automatic detection only. Carry recent text masks forward for a few frames so a single missed detection does not leave a flash."
 msgstr ""
 
@@ -292,11 +292,11 @@ msgstr ""
 msgid "Automatic subtitle detection is active"
 msgstr ""
 
-#: gui/app.py:1808
+#: gui/app.py:1809
 msgid "Automatic subtitle-band detection enabled"
 msgstr ""
 
-#: gui/layout_build.py:858
+#: gui/layout_build.py:859
 msgid "Automatic uses the best installed detector. Select an engine to compare results or reproduce a run."
 msgstr ""
 
@@ -308,11 +308,11 @@ msgstr ""
 msgid "BACKEND STATUS"
 msgstr ""
 
-#: gui/app.py:230
+#: gui/app.py:231
 msgid "Backend status is still being probed."
 msgstr ""
 
-#: gui/app.py:1438 gui/app.py:1550 gui/layout_build.py:166 gui/onboarding.py:127 gui/onboarding.py:131 gui/onboarding.py:141
+#: gui/app.py:1439 gui/app.py:1551 gui/layout_build.py:167 gui/onboarding.py:127 gui/onboarding.py:131 gui/onboarding.py:141
 msgid "Balanced"
 msgstr ""
 
@@ -340,7 +340,7 @@ msgstr ""
 msgid "Batch is already stopping..."
 msgstr ""
 
-#: gui/app.py:2950
+#: gui/app.py:2951
 msgid "Batch not started. Review FFmpeg-dependent settings or install a fuller FFmpeg build."
 msgstr ""
 
@@ -348,7 +348,7 @@ msgstr ""
 msgid "Batch processing started"
 msgstr ""
 
-#: gui/app.py:1639 gui/layout_build.py:2062
+#: gui/app.py:1640 gui/layout_build.py:2063
 msgid "Before / after"
 msgstr ""
 
@@ -356,7 +356,7 @@ msgstr ""
 msgid "Before cleanup"
 msgstr ""
 
-#: gui/layout_build.py:1378
+#: gui/layout_build.py:1379
 msgid "Browse"
 msgstr ""
 
@@ -368,7 +368,7 @@ msgstr ""
 msgid "Brush size"
 msgstr ""
 
-#: gui/layout_build.py:437
+#: gui/layout_build.py:438
 msgid "Build your batch"
 msgstr ""
 
@@ -380,7 +380,7 @@ msgstr ""
 msgid "COMPLETED"
 msgstr ""
 
-#: gui/app.py:1015 gui/app.py:1016 gui/app.py:965 gui/app.py:989 gui/layout_helpers.py:42
+#: gui/app.py:1016 gui/app.py:1017 gui/app.py:966 gui/app.py:990 gui/layout_helpers.py:42
 msgid "CPU mode"
 msgstr ""
 
@@ -388,7 +388,7 @@ msgstr ""
 msgid "CPU only"
 msgstr ""
 
-#: gui/layout_build.py:1051
+#: gui/layout_build.py:1052
 msgid "CRF target"
 msgstr ""
 
@@ -400,7 +400,7 @@ msgstr ""
 msgid "Cancel download"
 msgstr ""
 
-#: gui/widgets.py:2415
+#: gui/widgets.py:2416
 msgid "Cancel this item"
 msgstr ""
 
@@ -412,7 +412,7 @@ msgstr ""
 msgid "Cancelling the download..."
 msgstr ""
 
-#: gui/layout_build.py:1108
+#: gui/layout_build.py:1109
 msgid "Carry masks across missed detections"
 msgstr ""
 
@@ -424,15 +424,15 @@ msgstr ""
 msgid "Changing: {preview}. Your presets, output location, saved region and queue are not affected."
 msgstr ""
 
-#: gui/layout_build.py:1709
+#: gui/layout_build.py:1710
 msgid "Check for updates on startup"
 msgstr ""
 
-#: gui/layout_build.py:1231
+#: gui/layout_build.py:1232
 msgid "Check output quality after processing"
 msgstr ""
 
-#: gui/layout_build.py:1225
+#: gui/layout_build.py:1226
 msgid "Check text on major scene frames and reuse masks between them. Faster on long videos, less precise on motion."
 msgstr ""
 
@@ -440,7 +440,7 @@ msgstr ""
 msgid "Checking"
 msgstr ""
 
-#: gui/app.py:1024 gui/layout_build.py:748
+#: gui/app.py:1025 gui/layout_build.py:749
 msgid "Checking FFmpeg availability for audio preservation..."
 msgstr ""
 
@@ -448,7 +448,7 @@ msgstr ""
 msgid "Checking VLM endpoint privacy..."
 msgstr ""
 
-#: gui/utils.py:274
+#: gui/utils.py:298
 msgid "Checking embedded subtitle tracks..."
 msgstr ""
 
@@ -464,7 +464,7 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-#: gui/layout_build.py:1169
+#: gui/layout_build.py:1170
 msgid "Choose FFV1 video or an ordered PNG sequence."
 msgstr ""
 
@@ -484,7 +484,7 @@ msgstr ""
 msgid "Choose a cleanup profile and start locally."
 msgstr ""
 
-#: gui/widgets.py:2160
+#: gui/widgets.py:2161
 msgid "Choose a folder to clean"
 msgstr ""
 
@@ -500,27 +500,27 @@ msgstr ""
 msgid "Choose a starting point. Every setting remains editable."
 msgstr ""
 
-#: gui/app.py:2323
+#: gui/app.py:2324
 msgid "Choose an output path"
 msgstr ""
 
-#: gui/layout_build.py:387
+#: gui/layout_build.py:388
 msgid "Choose cleanup and region"
 msgstr ""
 
-#: gui/widgets.py:2040
+#: gui/widgets.py:2041
 msgid "Choose files"
 msgstr ""
 
-#: gui/widgets.py:2084
+#: gui/widgets.py:2085
 msgid "Choose files below, or right-click for a folder. Originals are never modified."
 msgstr ""
 
-#: gui/widgets.py:2146
+#: gui/widgets.py:2147
 msgid "Choose files to clean"
 msgstr ""
 
-#: gui/layout_build.py:1746 gui/layout_build.py:487 gui/widgets.py:2045
+#: gui/layout_build.py:1747 gui/layout_build.py:488 gui/widgets.py:2046
 msgid "Choose folder"
 msgstr ""
 
@@ -528,11 +528,11 @@ msgstr ""
 msgid "Choose local translation command"
 msgstr ""
 
-#: gui/layout_build.py:2145
+#: gui/layout_build.py:2146
 msgid "Choose media"
 msgstr ""
 
-#: gui/layout_build.py:223
+#: gui/layout_build.py:224
 msgid "Choose output folder"
 msgstr ""
 
@@ -540,7 +540,7 @@ msgstr ""
 msgid "Choose the source frame to inspect and correct."
 msgstr ""
 
-#: gui/layout_build.py:1276
+#: gui/layout_build.py:1277
 msgid "Choose translated SRT"
 msgstr ""
 
@@ -588,11 +588,11 @@ msgstr ""
 msgid "Clean references attach only to timed regions"
 msgstr ""
 
-#: gui/layout_build.py:1211
+#: gui/layout_build.py:1212
 msgid "Clean up interlaced video automatically"
 msgstr ""
 
-#: gui/layout_build.py:608
+#: gui/layout_build.py:609
 msgid "Cleanup algorithm"
 msgstr ""
 
@@ -604,11 +604,11 @@ msgstr ""
 msgid "Cleanup preview using {mode}; {n} region(s) masked. Tested at {timestamp}; frames {start}-{end}; planning proxy {resolution}."
 msgstr ""
 
-#: gui/layout_build.py:158 gui/layout_build.py:174 gui/layout_build.py:176 gui/layout_build.py:522 gui/onboarding.py:114
+#: gui/layout_build.py:159 gui/layout_build.py:175 gui/layout_build.py:177 gui/layout_build.py:523 gui/onboarding.py:114
 msgid "Cleanup profile"
 msgstr ""
 
-#: gui/layout_build.py:1771
+#: gui/layout_build.py:1772
 msgid "Cleanup settings"
 msgstr ""
 
@@ -616,7 +616,7 @@ msgstr ""
 msgid "Cleanup settings are already at their defaults"
 msgstr ""
 
-#: gui/layout_build.py:1284 gui/layout_build.py:2412 gui/region_controller.py:590 gui/support_controller.py:118
+#: gui/layout_build.py:1285 gui/layout_build.py:2413 gui/region_controller.py:590 gui/support_controller.py:118
 msgid "Clear"
 msgstr ""
 
@@ -624,7 +624,7 @@ msgstr ""
 msgid "Clear all"
 msgstr ""
 
-#: gui/layout_build.py:2490 gui/layout_responsive.py:428
+#: gui/layout_build.py:2491 gui/layout_responsive.py:428
 msgid "Clear completed"
 msgstr ""
 
@@ -632,27 +632,27 @@ msgstr ""
 msgid "Clear corrections"
 msgstr ""
 
-#: gui/app.py:1702
+#: gui/app.py:1703
 msgid "Clear filter"
 msgstr ""
 
-#: gui/widgets.py:2381
+#: gui/widgets.py:2382
 msgid "Clear frozen matte"
 msgstr ""
 
-#: gui/layout_build.py:1191
+#: gui/layout_build.py:1192
 msgid "Clear import"
 msgstr ""
 
-#: gui/layout_build.py:2564 gui/layout_responsive.py:440
+#: gui/layout_build.py:2565 gui/layout_responsive.py:440
 msgid "Clear queue"
 msgstr ""
 
-#: gui/app.py:1692
+#: gui/app.py:1693
 msgid "Clear the filter or search for part of a filename."
 msgstr ""
 
-#: gui/app.py:2549
+#: gui/app.py:2550
 msgid "Clear the queue?"
 msgstr ""
 
@@ -672,7 +672,7 @@ msgstr ""
 msgid "Cleared mask corrections"
 msgstr ""
 
-#: gui/app.py:2443
+#: gui/app.py:2444
 msgid "Cleared {count} completed item. Undo is in the queue toolbar."
 msgid_plural "Cleared {count} completed items. Undo is in the queue toolbar."
 msgstr[0] ""
@@ -682,23 +682,23 @@ msgstr[1] ""
 msgid "Close"
 msgstr ""
 
-#: gui/app.py:400
+#: gui/app.py:401
 msgid "Close while processing?"
 msgstr ""
 
-#: gui/app.py:415
+#: gui/app.py:416
 msgid "Closing after the current step stops safely..."
 msgstr ""
 
-#: gui/layout_build.py:953
+#: gui/layout_build.py:954
 msgid "Colour match ring"
 msgstr ""
 
-#: gui/layout_build.py:1025
+#: gui/layout_build.py:1026
 msgid "Colour-tuned mask expansion"
 msgstr ""
 
-#: gui/config.py:211 gui/failure_copy.py:23
+#: gui/config.py:213 gui/failure_copy.py:23
 msgid "Complete"
 msgstr ""
 
@@ -706,15 +706,15 @@ msgstr ""
 msgid "Completed outputs are ready. Review the outliers or open the log for details."
 msgstr ""
 
-#: gui/app.py:402
+#: gui/app.py:403
 msgid "Completed outputs on disk are kept."
 msgstr ""
 
-#: gui/app.py:2555
+#: gui/app.py:2556
 msgid "Completed outputs on disk are not deleted."
 msgstr ""
 
-#: gui/app.py:2976
+#: gui/app.py:2977
 msgid "Completed {name}"
 msgstr ""
 
@@ -726,7 +726,7 @@ msgstr ""
 msgid "Compute"
 msgstr ""
 
-#: gui/layout_build.py:640
+#: gui/layout_build.py:641
 msgid "Compute device"
 msgstr ""
 
@@ -742,7 +742,7 @@ msgstr ""
 msgid "Confidence must be between 0.05 and 0.99"
 msgstr ""
 
-#: gui/layout_build.py:387
+#: gui/layout_build.py:388
 msgid "Configure"
 msgstr ""
 
@@ -754,11 +754,11 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: gui/widgets.py:2402
+#: gui/widgets.py:2403
 msgid "Copy CLI command"
 msgstr ""
 
-#: gui/widgets.py:2400
+#: gui/widgets.py:2401
 msgid "Copy source path"
 msgstr ""
 
@@ -766,7 +766,7 @@ msgstr ""
 msgid "Copying embedded subtitle tracks..."
 msgstr ""
 
-#: gui/app.py:1644 gui/layout_build.py:2238
+#: gui/app.py:1645 gui/layout_build.py:2239
 msgid "Correct mask"
 msgstr ""
 
@@ -854,7 +854,7 @@ msgstr ""
 msgid "DETECTING"
 msgstr ""
 
-#: gui/layout_build.py:1518
+#: gui/layout_build.py:1519
 msgid "Decode pipeline"
 msgstr ""
 
@@ -866,7 +866,7 @@ msgstr ""
 msgid "Default workflow"
 msgstr ""
 
-#: gui/app.py:1440 gui/app.py:1552 gui/layout_build.py:166
+#: gui/app.py:1441 gui/app.py:1553 gui/layout_build.py:167
 msgid "Detail"
 msgstr ""
 
@@ -878,19 +878,19 @@ msgstr ""
 msgid "Detailed single-frame fill for stills, animation, and clean scenes."
 msgstr ""
 
-#: gui/layout_build.py:2435
+#: gui/layout_build.py:2436
 msgid "Details"
 msgstr ""
 
-#: gui/layout_build.py:693
+#: gui/layout_build.py:694
 msgid "Detect"
 msgstr ""
 
-#: gui/layout_build.py:1215
+#: gui/layout_build.py:1216
 msgid "Detect and remove comb-like lines from older interlaced video before cleanup."
 msgstr ""
 
-#: gui/layout_build.py:2215
+#: gui/layout_build.py:2216
 msgid "Detect subtitles and inspect the mask at the selected time."
 msgstr ""
 
@@ -906,7 +906,7 @@ msgstr ""
 msgid "Detecting hardware and media support"
 msgstr ""
 
-#: gui/app.py:332 gui/layout_build.py:644
+#: gui/app.py:333 gui/layout_build.py:645
 msgid "Detecting hardware..."
 msgstr ""
 
@@ -914,7 +914,7 @@ msgstr ""
 msgid "Detecting language..."
 msgstr ""
 
-#: gui/layout_build.py:1788 gui/support_controller.py:495 gui/support_controller.py:799 gui/support_controller.py:848
+#: gui/layout_build.py:1789 gui/support_controller.py:495 gui/support_controller.py:799 gui/support_controller.py:848
 msgid "Detection"
 msgstr ""
 
@@ -926,7 +926,7 @@ msgstr ""
 msgid "Dilation: {px} px; manual mask cached."
 msgstr ""
 
-#: gui/layout_build.py:357
+#: gui/layout_build.py:358
 msgid "Dismiss"
 msgstr ""
 
@@ -942,19 +942,19 @@ msgstr ""
 msgid "Donor video attached. Frames are matched by timestamp plus the offset."
 msgstr ""
 
-#: gui/layout_build.py:2118
+#: gui/layout_build.py:2119
 msgid "Double-click for full size, or use the visible preview tools."
 msgstr ""
 
-#: gui/layout_build.py:2519
+#: gui/layout_build.py:2520
 msgid "Down"
 msgstr ""
 
-#: gui/layout_build.py:629 gui/settings_controller.py:852
+#: gui/layout_build.py:630 gui/settings_controller.py:852
 msgid "Download model"
 msgstr ""
 
-#: gui/layout_build.py:633
+#: gui/layout_build.py:634
 msgid "Download the reviewed model this algorithm needs. It is checked against a known hash before it is used."
 msgstr ""
 
@@ -974,7 +974,7 @@ msgstr ""
 msgid "Drag a rectangle, or choose Polygon and click vertices."
 msgstr ""
 
-#: gui/widgets.py:2029
+#: gui/widgets.py:2030
 msgid "Drag files here, choose files, or right-click for a folder. Originals are never modified."
 msgstr ""
 
@@ -1010,7 +1010,7 @@ msgstr ""
 msgid "Draw subtitle region for {name}"
 msgstr ""
 
-#: gui/layout_build.py:2207
+#: gui/layout_build.py:2208
 msgid "Draw the subtitle region directly on the preview frame."
 msgstr ""
 
@@ -1018,7 +1018,7 @@ msgstr ""
 msgid "Draw with the pointer, or use arrow keys to edit the selected region."
 msgstr ""
 
-#: gui/layout_build.py:1498
+#: gui/layout_build.py:1499
 msgid "EBU R128 loudness target"
 msgstr ""
 
@@ -1026,19 +1026,19 @@ msgstr ""
 msgid "Each line runs as-is once its directories are restored. Paths are reduced to file names before display."
 msgstr ""
 
-#: gui/utils.py:275
+#: gui/utils.py:299
 msgid "Embedded subtitle tracks found. Right-click for fast strip/keep, or run burned-in cleanup."
 msgstr ""
 
-#: gui/layout_build.py:1790 gui/quality_controller.py:54
+#: gui/layout_build.py:1791 gui/quality_controller.py:54
 msgid "Encoding"
 msgstr ""
 
-#: gui/layout_build.py:1049
+#: gui/layout_build.py:1050
 msgid "Encoding quality"
 msgstr ""
 
-#: gui/layout_build.py:1429
+#: gui/layout_build.py:1430
 msgid "End (s)"
 msgstr ""
 
@@ -1050,7 +1050,7 @@ msgstr ""
 msgid "End frame is exclusive and must be in bounds."
 msgstr ""
 
-#: gui/layout_build.py:1631
+#: gui/layout_build.py:1632
 msgid "English"
 msgstr ""
 
@@ -1070,11 +1070,11 @@ msgstr ""
 msgid "Enter a whole number within the source-frame bounds."
 msgstr ""
 
-#: gui/layout_build.py:1241
+#: gui/layout_build.py:1242
 msgid "Erase, translate, and re-embed"
 msgstr ""
 
-#: gui/app.py:2071
+#: gui/app.py:2072
 msgid "Everything selected is already in the queue"
 msgstr ""
 
@@ -1082,15 +1082,15 @@ msgstr ""
 msgid "Executables and Python scripts"
 msgstr ""
 
-#: gui/layout_build.py:924
+#: gui/layout_build.py:925
 msgid "Expand detected regions for cleaner fill edges."
 msgstr ""
 
-#: gui/layout_build.py:562
+#: gui/layout_build.py:563
 msgid "Export"
 msgstr ""
 
-#: gui/layout_build.py:1136
+#: gui/layout_build.py:1137
 msgid "Export detected text as .srt sidecar"
 msgstr ""
 
@@ -1102,7 +1102,7 @@ msgstr ""
 msgid "Export failed: {error}"
 msgstr ""
 
-#: gui/layout_build.py:1145
+#: gui/layout_build.py:1146
 msgid "Export lossless mask / alpha matte"
 msgstr ""
 
@@ -1118,7 +1118,7 @@ msgstr ""
 msgid "Export preset '{name}'"
 msgstr ""
 
-#: gui/layout_build.py:577
+#: gui/layout_build.py:578
 msgid "Export settings"
 msgstr ""
 
@@ -1152,11 +1152,11 @@ msgstr ""
 msgid "FFmpeg basic"
 msgstr ""
 
-#: gui/utils.py:524
+#: gui/utils.py:548
 msgid "FFmpeg broken"
 msgstr ""
 
-#: gui/app.py:2937
+#: gui/app.py:2938
 msgid "FFmpeg capability warning"
 msgstr ""
 
@@ -1172,7 +1172,7 @@ msgstr ""
 msgid "FFmpeg commands copied to the clipboard"
 msgstr ""
 
-#: gui/utils.py:525
+#: gui/utils.py:549
 msgid "FFmpeg did not run"
 msgstr ""
 
@@ -1180,11 +1180,11 @@ msgstr ""
 msgid "FFmpeg is missing, so the videos in the queue can't be read. Still images will process."
 msgstr ""
 
-#: gui/utils.py:538
+#: gui/utils.py:562
 msgid "FFmpeg is not installed, so videos can't be read. Install FFmpeg {floor} or newer. Still images work without it."
 msgstr ""
 
-#: gui/utils.py:537
+#: gui/utils.py:561
 msgid "FFmpeg missing"
 msgstr ""
 
@@ -1196,11 +1196,11 @@ msgstr ""
 msgid "FFmpeg speech"
 msgstr ""
 
-#: gui/utils.py:557
+#: gui/utils.py:581
 msgid "FFmpeg unclassified"
 msgstr ""
 
-#: gui/utils.py:558
+#: gui/utils.py:582
 msgid "FFmpeg version not identified"
 msgstr ""
 
@@ -1208,23 +1208,23 @@ msgstr ""
 msgid "FFmpeg {name}"
 msgstr ""
 
-#: gui/utils.py:548 gui/utils.py:549 gui/utils.py:568
+#: gui/utils.py:572 gui/utils.py:573 gui/utils.py:592
 msgid "FFmpeg {version}"
 msgstr ""
 
-#: gui/utils.py:569
+#: gui/utils.py:593
 msgid "FFmpeg {version} below the security floor"
 msgstr ""
 
-#: gui/utils.py:571
+#: gui/utils.py:595
 msgid "FFmpeg {version} is below the required {floor}. Processing will stop when it reaches the security check. Install {floor} or newer."
 msgstr ""
 
-#: gui/layout_build.py:1121
+#: gui/layout_build.py:1122
 msgid "Fade-in hold"
 msgstr ""
 
-#: gui/layout_build.py:1127
+#: gui/layout_build.py:1128
 msgid "Fade-out hold"
 msgstr ""
 
@@ -1232,15 +1232,15 @@ msgstr ""
 msgid "Fast"
 msgstr ""
 
-#: gui/layout_build.py:732
+#: gui/layout_build.py:733
 msgid "Fast LaMa cleanup"
 msgstr ""
 
-#: gui/widgets.py:2432
+#: gui/widgets.py:2433
 msgid "Fast remux and keep embedded subtitles"
 msgstr ""
 
-#: gui/widgets.py:2428
+#: gui/widgets.py:2429
 msgid "Fast strip embedded subtitles"
 msgstr ""
 
@@ -1248,11 +1248,11 @@ msgstr ""
 msgid "Fast temporal recovery for live action and changing backgrounds."
 msgstr ""
 
-#: gui/layout_build.py:1221
+#: gui/layout_build.py:1222
 msgid "Faster keyframe-only detection"
 msgstr ""
 
-#: gui/layout_build.py:2435
+#: gui/layout_build.py:2436
 msgid "File name"
 msgstr ""
 
@@ -1276,15 +1276,15 @@ msgstr ""
 msgid "Film"
 msgstr ""
 
-#: gui/layout_build.py:2387
+#: gui/layout_build.py:2388
 msgid "Filter"
 msgstr ""
 
-#: gui/layout_build.py:2400
+#: gui/layout_build.py:2401
 msgid "Filter queue"
 msgstr ""
 
-#: gui/layout_build.py:1451
+#: gui/layout_build.py:1452
 msgid "Filter what gets removed"
 msgstr ""
 
@@ -1304,7 +1304,7 @@ msgstr ""
 msgid "Finish polygon"
 msgstr ""
 
-#: gui/app.py:1126
+#: gui/app.py:1127
 msgid "Finish processing an item to open its output folder."
 msgstr ""
 
@@ -1312,11 +1312,11 @@ msgstr ""
 msgid "Finish processing this item before using A/B compare."
 msgstr ""
 
-#: gui/config.py:210
+#: gui/config.py:212
 msgid "Finishing"
 msgstr ""
 
-#: gui/layout_build.py:1097
+#: gui/layout_build.py:1098
 msgid "Fit frame batches to GPU memory"
 msgstr ""
 
@@ -1340,11 +1340,11 @@ msgstr ""
 msgid "Frame"
 msgstr ""
 
-#: gui/layout_build.py:1536
+#: gui/layout_build.py:1537
 msgid "Frame interpolation stride"
 msgstr ""
 
-#: gui/layout_build.py:919
+#: gui/layout_build.py:920
 msgid "Frame skip"
 msgstr ""
 
@@ -1364,11 +1364,11 @@ msgstr ""
 msgid "Frame-local mask correction canvas"
 msgstr ""
 
-#: gui/layout_build.py:1129
+#: gui/layout_build.py:1130
 msgid "Frames after a subtitle is last recognized that reuse its mask, for subtitles that fade out."
 msgstr ""
 
-#: gui/layout_build.py:1123
+#: gui/layout_build.py:1124
 msgid "Frames before a subtitle is first recognized that reuse its mask, for subtitles that fade in."
 msgstr ""
 
@@ -1380,7 +1380,7 @@ msgstr ""
 msgid "Frames {start}-{end}: {mode}"
 msgstr ""
 
-#: gui/widgets.py:2386
+#: gui/widgets.py:2387
 msgid "Freeze approved matte"
 msgstr ""
 
@@ -1388,11 +1388,11 @@ msgstr ""
 msgid "Froze the approved matte ({summary}); reruns will skip detection"
 msgstr ""
 
-#: gui/app.py:1643 gui/layout_build.py:2234
+#: gui/app.py:1644 gui/layout_build.py:2235
 msgid "Full size"
 msgstr ""
 
-#: gui/layout_build.py:661
+#: gui/layout_build.py:662
 msgid "Get the NVIDIA build"
 msgstr ""
 
@@ -1400,23 +1400,23 @@ msgstr ""
 msgid "Give this preset a short name."
 msgstr ""
 
-#: gui/layout_build.py:1029
+#: gui/layout_build.py:1030
 msgid "Grow the mask to cover serifs / drop shadows that match the subtitle colour. Catches decorative lettering."
 msgstr ""
 
-#: gui/layout_build.py:1091
+#: gui/layout_build.py:1092
 msgid "H.264 plays almost everywhere. H.265 and AV1 make smaller files but take longer; VVC needs a compatible FFmpeg build."
 msgstr ""
 
-#: gui/app.py:975
+#: gui/app.py:976
 msgid "Hardware detected: {gpu}; {audio}"
 msgstr ""
 
-#: gui/layout_build.py:1058
+#: gui/layout_build.py:1059
 msgid "Hardware encoding (NVENC / QSV / AMF) with software fallback"
 msgstr ""
 
-#: gui/layout_build.py:1522
+#: gui/layout_build.py:1523
 msgid "Hardware-decode hint"
 msgstr ""
 
@@ -1428,7 +1428,7 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: gui/layout_build.py:318 gui/layout_build.py:320 gui/layout_build.py:324
+#: gui/layout_build.py:319 gui/layout_build.py:321 gui/layout_build.py:325
 msgid "Help"
 msgstr ""
 
@@ -1448,11 +1448,11 @@ msgstr ""
 msgid "Hide queued files"
 msgstr ""
 
-#: gui/app.py:1608
+#: gui/app.py:1609
 msgid "Hide {section} settings."
 msgstr ""
 
-#: gui/layout_build.py:1669
+#: gui/layout_build.py:1670
 msgid "High-contrast theme (restart required)"
 msgstr ""
 
@@ -1460,11 +1460,11 @@ msgstr ""
 msgid "High-quality temporal fill for motion-heavy footage and thick text."
 msgstr ""
 
-#: gui/layout_build.py:834
+#: gui/layout_build.py:835
 msgid "Higher catches more text (lower confidence floor). Lower is stricter."
 msgstr ""
 
-#: gui/layout_build.py:1019
+#: gui/layout_build.py:1020
 msgid "Higher values reuse masks across more near-identical frames; 4 is conservative."
 msgstr ""
 
@@ -1472,23 +1472,23 @@ msgstr ""
 msgid "Homography"
 msgstr ""
 
-#: gui/layout_build.py:812
+#: gui/layout_build.py:813
 msgid "How far apart nearby frames are sampled for motion context. Lower is more thorough but slower."
 msgstr ""
 
-#: gui/layout_build.py:816
+#: gui/layout_build.py:817
 msgid "How many reference frames are kept in view. More references steady long, slow-moving shots."
 msgstr ""
 
-#: gui/app.py:3022
+#: gui/app.py:3023
 msgid "Idle and paused items from your previous session were saved. Restore them to the queue?"
 msgstr ""
 
-#: gui/utils.py:591
+#: gui/utils.py:615
 msgid "Image ({ext}) - {size}"
 msgstr ""
 
-#: gui/widgets.py:2150
+#: gui/widgets.py:2151
 msgid "Image Files"
 msgstr ""
 
@@ -1496,7 +1496,7 @@ msgstr ""
 msgid "Image files"
 msgstr ""
 
-#: gui/layout_build.py:386 gui/layout_build.py:569
+#: gui/layout_build.py:387 gui/layout_build.py:570
 msgid "Import"
 msgstr ""
 
@@ -1508,11 +1508,11 @@ msgstr ""
 msgid "Import failed: {error}"
 msgstr ""
 
-#: gui/layout_build.py:445
+#: gui/layout_build.py:446
 msgid "Import files or choose a folder to start."
 msgstr ""
 
-#: gui/layout_build.py:1183
+#: gui/layout_build.py:1184
 msgid "Import matte"
 msgstr ""
 
@@ -1528,7 +1528,7 @@ msgstr ""
 msgid "Import preset"
 msgstr ""
 
-#: gui/layout_build.py:1204
+#: gui/layout_build.py:1205
 msgid "Imported matte mode"
 msgstr ""
 
@@ -1544,7 +1544,7 @@ msgstr ""
 msgid "Imported {format} matte manifest ({frames} frames)"
 msgstr ""
 
-#: gui/layout_build.py:1039
+#: gui/layout_build.py:1040
 msgid "Improve detection for top-to-bottom Japanese or Chinese text. Saved masks stay aligned to the source."
 msgstr ""
 
@@ -1564,7 +1564,7 @@ msgstr ""
 msgid "Inpaint preview"
 msgstr ""
 
-#: gui/layout_build.py:1789 gui/quality_controller.py:53 gui/support_controller.py:496 gui/support_controller.py:800 gui/support_controller.py:849
+#: gui/layout_build.py:1790 gui/quality_controller.py:53 gui/support_controller.py:496 gui/support_controller.py:800 gui/support_controller.py:849
 msgid "Inpainting"
 msgstr ""
 
@@ -1592,15 +1592,15 @@ msgstr ""
 msgid "Install Pillow to enable the visual region selector"
 msgstr ""
 
-#: gui/layout_build.py:1582
+#: gui/layout_build.py:1583
 msgid "Interface and app behavior"
 msgstr ""
 
-#: gui/layout_build.py:1624
+#: gui/layout_build.py:1625
 msgid "Interface language (restart required)"
 msgstr ""
 
-#: gui/layout_build.py:1598
+#: gui/layout_build.py:1599
 msgid "Interface text size (restart required)"
 msgstr ""
 
@@ -1608,11 +1608,11 @@ msgstr ""
 msgid "Interpolated keyframe masks"
 msgstr ""
 
-#: gui/layout_build.py:1701
+#: gui/layout_build.py:1702
 msgid "Isolates each queue item so a fatal crash in a native library fails only that item instead of closing the app and losing the batch. Costs a process start and a model reload per item."
 msgstr ""
 
-#: gui/app.py:2274
+#: gui/app.py:2275
 msgid "Item not found in queue"
 msgstr ""
 
@@ -1620,11 +1620,11 @@ msgstr ""
 msgid "JSON manifest"
 msgstr ""
 
-#: gui/layout_build.py:1476
+#: gui/layout_build.py:1477
 msgid "Karaoke grouping: fuse per-syllable boxes on the same line"
 msgstr ""
 
-#: gui/layout_build.py:916
+#: gui/layout_build.py:917
 msgid "Keep OCR boxes whose recognized script does not match the subtitle language. Latin-script languages share one family."
 msgstr ""
 
@@ -1632,15 +1632,15 @@ msgstr ""
 msgid "Keep all"
 msgstr ""
 
-#: gui/layout_build.py:996
+#: gui/layout_build.py:997
 msgid "Keep background recovery from mixing frames across scene changes. Recommended for edited video."
 msgstr ""
 
-#: gui/app.py:2328
+#: gui/app.py:2329
 msgid "Keep extension"
 msgstr ""
 
-#: gui/layout_build.py:992
+#: gui/layout_build.py:993
 msgid "Keep scene changes separate"
 msgstr ""
 
@@ -1648,15 +1648,15 @@ msgstr ""
 msgid "Keyframes in one motion track need the same shape and vertex count"
 msgstr ""
 
-#: gui/layout_build.py:1511
+#: gui/layout_build.py:1512
 msgid "LUFS. 0 = off. YouTube -14, Apple -16, broadcast -23."
 msgstr ""
 
-#: gui/layout_build.py:737
+#: gui/layout_build.py:738
 msgid "LaMa fast mode is useful for quick passes and lower-resolution drafts."
 msgstr ""
 
-#: gui/layout_build.py:1295
+#: gui/layout_build.py:1296
 msgid "Language tags"
 msgstr ""
 
@@ -1676,7 +1676,7 @@ msgstr ""
 msgid "Leave blank for the end of the video."
 msgstr ""
 
-#: gui/layout_build.py:1741
+#: gui/layout_build.py:1742
 msgid "Leave empty for the system temporary directory. The selected folder is write-tested before a batch starts."
 msgstr ""
 
@@ -1688,11 +1688,11 @@ msgstr ""
 msgid "Live preview: {file_name}"
 msgstr ""
 
-#: gui/layout_build.py:573
+#: gui/layout_build.py:574
 msgid "Load a preset JSON file into the user library."
 msgstr ""
 
-#: gui/config.py:207
+#: gui/config.py:209
 msgid "Loading"
 msgstr ""
 
@@ -1708,23 +1708,23 @@ msgstr ""
 msgid "Local processing"
 msgstr ""
 
-#: gui/layout_build.py:1344
+#: gui/layout_build.py:1345
 msgid "Local provider"
 msgstr ""
 
-#: gui/layout_build.py:1168
+#: gui/layout_build.py:1169
 msgid "Lossless matte format"
 msgstr ""
 
-#: gui/layout_build.py:1485
+#: gui/layout_build.py:1486
 msgid "Loudness + tracks"
 msgstr ""
 
-#: gui/app.py:2859
+#: gui/app.py:2860
 msgid "Low disk space at {path}: about {needed} GB is estimated for {purposes}, but {free} GB is free. The backend will run an exact frame-based check."
 msgstr ""
 
-#: gui/layout_build.py:1053
+#: gui/layout_build.py:1054
 msgid "Lower = higher quality. 23 is a balanced default."
 msgstr ""
 
@@ -1736,7 +1736,7 @@ msgstr ""
 msgid "Manual mask: {n} region(s)"
 msgstr ""
 
-#: gui/app.py:1433 gui/app.py:1496 gui/layout_build.py:193 gui/preview_controller.py:1697
+#: gui/app.py:1434 gui/app.py:1497 gui/layout_build.py:194 gui/preview_controller.py:1697
 msgid "Manual region"
 msgstr ""
 
@@ -1772,7 +1772,7 @@ msgstr ""
 msgid "Manual-only mask; {mode} cannot use it and will fall back to cv2"
 msgstr ""
 
-#: gui/layout_build.py:1116
+#: gui/layout_build.py:1117
 msgid "Mask carry window"
 msgstr ""
 
@@ -1788,15 +1788,15 @@ msgstr ""
 msgid "Mask creation"
 msgstr ""
 
-#: gui/layout_build.py:922
+#: gui/layout_build.py:923
 msgid "Mask dilate"
 msgstr ""
 
-#: gui/layout_build.py:2259
+#: gui/layout_build.py:2260
 msgid "Mask dilation"
 msgstr ""
 
-#: gui/layout_build.py:950
+#: gui/layout_build.py:951
 msgid "Mask feather"
 msgstr ""
 
@@ -1812,7 +1812,7 @@ msgstr ""
 msgid "Match each frame's color"
 msgstr ""
 
-#: gui/layout_build.py:1156
+#: gui/layout_build.py:1157
 msgid "Matte format"
 msgstr ""
 
@@ -1820,11 +1820,11 @@ msgstr ""
 msgid "Matte manifest could not be imported: {error}"
 msgstr ""
 
-#: gui/layout_build.py:818
+#: gui/layout_build.py:819
 msgid "Max load frames"
 msgstr ""
 
-#: gui/layout_build.py:929
+#: gui/layout_build.py:930
 msgid "Measure outline and shadow padding automatically"
 msgstr ""
 
@@ -1832,7 +1832,7 @@ msgstr ""
 msgid "Measured {items} completed item{item_suffix} across {samples} sampled frame{sample_suffix}. Higher is generally better."
 msgstr ""
 
-#: gui/layout_build.py:144
+#: gui/layout_build.py:145
 msgid "Media"
 msgstr ""
 
@@ -1840,11 +1840,11 @@ msgstr ""
 msgid "Media stays on this computer. The app checks required models before the first run."
 msgstr ""
 
-#: gui/layout_build.py:1681
+#: gui/layout_build.py:1682
 msgid "Mirror layout for right-to-left languages (restart required)"
 msgstr ""
 
-#: gui/layout_build.py:1685
+#: gui/layout_build.py:1686
 msgid "Mirrors rows, anchors, and directional arrows for Arabic, Hebrew, Persian, and Urdu. Persists across sessions."
 msgstr ""
 
@@ -1868,23 +1868,23 @@ msgstr ""
 msgid "Models"
 msgstr ""
 
-#: gui/layout_build.py:2072 gui/layout_build.py:2570
+#: gui/layout_build.py:2073 gui/layout_build.py:2571
 msgid "More"
 msgstr ""
 
-#: gui/layout_build.py:2073
+#: gui/layout_build.py:2074
 msgid "More preview tools"
 msgstr ""
 
-#: gui/layout_build.py:2573
+#: gui/layout_build.py:2574
 msgid "More queue actions"
 msgstr ""
 
-#: gui/layout_build.py:820
+#: gui/layout_build.py:821
 msgid "Most frames held in memory per pass. Lower this if you run out of GPU or system memory."
 msgstr ""
 
-#: gui/app.py:1439 gui/app.py:1551 gui/layout_build.py:166
+#: gui/app.py:1440 gui/app.py:1552 gui/layout_build.py:167
 msgid "Motion"
 msgstr ""
 
@@ -1892,7 +1892,7 @@ msgstr ""
 msgid "Motion keyframes must use distinct frames"
 msgstr ""
 
-#: gui/layout_build.py:808
+#: gui/layout_build.py:809
 msgid "Motion smoothing"
 msgstr ""
 
@@ -1904,19 +1904,19 @@ msgstr ""
 msgid "Move down"
 msgstr ""
 
-#: gui/layout_build.py:2520
+#: gui/layout_build.py:2521
 msgid "Move item down"
 msgstr ""
 
-#: gui/layout_build.py:2511
+#: gui/layout_build.py:2512
 msgid "Move item up"
 msgstr ""
 
-#: gui/layout_build.py:2541
+#: gui/layout_build.py:2542
 msgid "Move the selected item down."
 msgstr ""
 
-#: gui/layout_build.py:2540
+#: gui/layout_build.py:2541
 msgid "Move the selected item up."
 msgstr ""
 
@@ -1924,11 +1924,11 @@ msgstr ""
 msgid "Move up"
 msgstr ""
 
-#: gui/app.py:2537
+#: gui/app.py:2538
 msgid "Moved {name} down"
 msgstr ""
 
-#: gui/app.py:2536
+#: gui/app.py:2537
 msgid "Moved {name} up"
 msgstr ""
 
@@ -1938,7 +1938,7 @@ msgid_plural "Moving manual regions: {count} tracks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/layout_build.py:1494
+#: gui/layout_build.py:1495
 msgid "Mux every audio stream from the source. Off keeps only the first track."
 msgstr ""
 
@@ -1946,11 +1946,11 @@ msgstr ""
 msgid "Name the current cleanup settings and save them to the user preset library."
 msgstr ""
 
-#: gui/config.py:212 gui/preview_controller.py:313 gui/preview_controller.py:314 gui/support_controller.py:838
+#: gui/config.py:214 gui/preview_controller.py:313 gui/preview_controller.py:314 gui/support_controller.py:838
 msgid "Needs attention"
 msgstr ""
 
-#: gui/layout_build.py:810
+#: gui/layout_build.py:811
 msgid "Neighbor stride"
 msgstr ""
 
@@ -1958,7 +1958,7 @@ msgstr ""
 msgid "Next action"
 msgstr ""
 
-#: gui/utils.py:536
+#: gui/utils.py:560
 msgid "No FFmpeg"
 msgstr ""
 
@@ -1974,19 +1974,19 @@ msgstr ""
 msgid "No automatic retry settings are available for this review item"
 msgstr ""
 
-#: gui/app.py:1176
+#: gui/app.py:1177
 msgid "No completed items are in the queue."
 msgstr ""
 
-#: gui/app.py:2432
+#: gui/app.py:2433
 msgid "No completed items to clear"
 msgstr ""
 
-#: gui/app.py:2715
+#: gui/app.py:2716
 msgid "No completed job to repeat"
 msgstr ""
 
-#: gui/app.py:2663
+#: gui/app.py:2664
 msgid "No completed results are available yet"
 msgstr ""
 
@@ -2006,7 +2006,7 @@ msgstr ""
 msgid "No frame available"
 msgstr ""
 
-#: gui/layout_build.py:1175 gui/settings_controller.py:287 gui/settings_controller.py:389
+#: gui/layout_build.py:1176 gui/settings_controller.py:287 gui/settings_controller.py:389
 msgid "No imported matte"
 msgstr ""
 
@@ -2018,11 +2018,11 @@ msgstr ""
 msgid "No manual corrections yet."
 msgstr ""
 
-#: gui/layout_build.py:2588
+#: gui/layout_build.py:2589
 msgid "No media queued. Add media to build the batch."
 msgstr ""
 
-#: gui/layout_build.py:2034 gui/preview_controller.py:272
+#: gui/layout_build.py:2035 gui/preview_controller.py:272
 msgid "No media selected"
 msgstr ""
 
@@ -2030,7 +2030,7 @@ msgstr ""
 msgid "No quality review items are available"
 msgstr ""
 
-#: gui/app.py:1684
+#: gui/app.py:1685
 msgid "No queued items match this search"
 msgstr ""
 
@@ -2046,7 +2046,7 @@ msgstr ""
 msgid "No regions were found at {timestamp}. Try Set region, or lower the Threshold in detailed controls."
 msgstr ""
 
-#: gui/app.py:2066
+#: gui/app.py:2067
 msgid "No supported videos or images were found in the selected folder"
 msgstr ""
 
@@ -2066,7 +2066,7 @@ msgstr ""
 msgid "No text tracks were detected in this file"
 msgstr ""
 
-#: gui/layout_build.py:1261 gui/settings_controller.py:384
+#: gui/layout_build.py:1262 gui/settings_controller.py:384
 msgid "No translated SRT selected"
 msgstr ""
 
@@ -2082,23 +2082,23 @@ msgstr ""
 msgid "Not a valid VSR preset file"
 msgstr ""
 
-#: gui/app.py:2089
+#: gui/app.py:2090
 msgid "Nothing new was added to the queue"
 msgstr ""
 
-#: gui/app.py:1133
+#: gui/app.py:1134
 msgid "Nothing to retry - every item is done."
 msgstr ""
 
-#: gui/widgets.py:1655
+#: gui/widgets.py:1656
 msgid "Notification"
 msgstr ""
 
-#: gui/layout_build.py:1118
+#: gui/layout_build.py:1119
 msgid "Number of recent masks available to repair a missed detection."
 msgstr ""
 
-#: gui/layout_build.py:839
+#: gui/layout_build.py:840
 msgid "OCR engine"
 msgstr ""
 
@@ -2110,15 +2110,15 @@ msgstr ""
 msgid "OCR preview unavailable; the region can still be saved."
 msgstr ""
 
-#: gui/app.py:2315
+#: gui/app.py:2316
 msgid "Only idle items can have their output renamed"
 msgstr ""
 
-#: gui/app.py:1998
+#: gui/app.py:1999
 msgid "Only idle queue items can change subtitle action"
 msgstr ""
 
-#: gui/layout_build.py:909
+#: gui/layout_build.py:910
 msgid "Only remove the selected language"
 msgstr ""
 
@@ -2134,15 +2134,15 @@ msgstr ""
 msgid "Open log file"
 msgstr ""
 
-#: gui/layout_build.py:2549 gui/layout_responsive.py:436 gui/quality_controller.py:349
+#: gui/layout_build.py:2550 gui/layout_responsive.py:436 gui/quality_controller.py:349
 msgid "Open output"
 msgstr ""
 
-#: gui/widgets.py:2359
+#: gui/widgets.py:2360
 msgid "Open quality sheet"
 msgstr ""
 
-#: gui/layout_build.py:351
+#: gui/layout_build.py:352
 msgid "Open release page"
 msgstr ""
 
@@ -2150,15 +2150,15 @@ msgstr ""
 msgid "Open report"
 msgstr ""
 
-#: gui/widgets.py:2293 gui/widgets.py:2356
+#: gui/widgets.py:2294 gui/widgets.py:2357
 msgid "Open result"
 msgstr ""
 
-#: gui/layout_build.py:664
+#: gui/layout_build.py:665
 msgid "Open the releases page, where the NVIDIA download is listed."
 msgstr ""
 
-#: gui/layout_build.py:2243
+#: gui/layout_build.py:2244
 msgid "Open the source frame at full size."
 msgstr ""
 
@@ -2182,7 +2182,7 @@ msgstr ""
 msgid "Opened the log file"
 msgstr ""
 
-#: gui/app.py:2659
+#: gui/app.py:2660
 msgid "Opened the output folder"
 msgstr ""
 
@@ -2194,15 +2194,15 @@ msgstr ""
 msgid "Optional"
 msgstr ""
 
-#: gui/layout_build.py:1402
+#: gui/layout_build.py:1403
 msgid "Optional FFmpeg force_style text, for example FontSize=24."
 msgstr ""
 
-#: gui/layout_build.py:211 gui/layout_build.py:217 gui/layout_build.py:468 gui/layout_helpers.py:119 gui/layout_helpers.py:129
+#: gui/layout_build.py:212 gui/layout_build.py:218 gui/layout_build.py:469 gui/layout_helpers.py:119 gui/layout_helpers.py:129
 msgid "Output"
 msgstr ""
 
-#: gui/layout_build.py:1081 gui/queue_view.py:216
+#: gui/layout_build.py:1082 gui/queue_view.py:216
 msgid "Output codec"
 msgstr ""
 
@@ -2216,15 +2216,15 @@ msgid_plural "Output quality preflight warning for {count} items: {name} - {deta
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/app.py:2352
+#: gui/app.py:2353
 msgid "Output renamed to {name}"
 msgstr ""
 
-#: gui/app.py:2346
+#: gui/app.py:2347
 msgid "Output renamed to {name} to avoid an overwrite"
 msgstr ""
 
-#: gui/app.py:1200
+#: gui/app.py:1201
 msgid "Outputs are ready for review"
 msgstr ""
 
@@ -2232,7 +2232,7 @@ msgstr ""
 msgid "Outputs are ready to review."
 msgstr ""
 
-#: gui/widgets.py:2421
+#: gui/widgets.py:2422
 msgid "Override settings for this file..."
 msgstr ""
 
@@ -2248,7 +2248,7 @@ msgstr ""
 msgid "PAUSED"
 msgstr ""
 
-#: gui/layout_build.py:902
+#: gui/layout_build.py:903
 msgid "PP-OCRv6 is the default RapidOCR generation. Keep PP-OCRv5 for regression comparison or a known-compatible run."
 msgstr ""
 
@@ -2260,7 +2260,7 @@ msgstr ""
 msgid "PaddleOCR-VL via llama.cpp stays local by default. A remote endpoint sends video frames outside this computer and requires HTTPS plus VSR_ALLOW_REMOTE_VLM=1"
 msgstr ""
 
-#: gui/layout_build.py:2246
+#: gui/layout_build.py:2247
 msgid "Paint frame-local mask corrections for a selective rerun."
 msgstr ""
 
@@ -2280,7 +2280,7 @@ msgstr ""
 msgid "Painting mask correction"
 msgstr ""
 
-#: gui/layout_build.py:1490
+#: gui/layout_build.py:1491
 msgid "Pass through every audio stream (Bluray/DVD multi-track)"
 msgstr ""
 
@@ -2288,7 +2288,7 @@ msgstr ""
 msgid "Pause batch"
 msgstr ""
 
-#: gui/app.py:1111
+#: gui/app.py:1112
 msgid "Pause is already in progress."
 msgstr ""
 
@@ -2300,7 +2300,7 @@ msgstr ""
 msgid "Pause the batch before previewing"
 msgstr ""
 
-#: gui/config.py:213
+#: gui/config.py:215
 msgid "Paused"
 msgstr ""
 
@@ -2308,7 +2308,7 @@ msgstr ""
 msgid "Paused at checkpoint"
 msgstr ""
 
-#: gui/app.py:2985
+#: gui/app.py:2986
 msgid "Paused {name}: resume from checkpoint"
 msgstr ""
 
@@ -2360,11 +2360,11 @@ msgstr ""
 msgid "Polygons are saved through motion keyframes"
 msgstr ""
 
-#: gui/layout_build.py:955
+#: gui/layout_build.py:956
 msgid "Post-inpaint edge-ring colour correction to kill faint seams."
 msgstr ""
 
-#: gui/layout_build.py:829
+#: gui/layout_build.py:830
 msgid "Precision tuning"
 msgstr ""
 
@@ -2392,11 +2392,11 @@ msgstr ""
 msgid "Present for {percent}% of the video and outside the subtitle area, so it looks like a logo."
 msgstr ""
 
-#: gui/layout_build.py:741
+#: gui/layout_build.py:742
 msgid "Preserve source audio"
 msgstr ""
 
-#: gui/layout_build.py:539
+#: gui/layout_build.py:540
 msgid "Preset"
 msgstr ""
 
@@ -2404,11 +2404,11 @@ msgstr ""
 msgid "Preset '{name}' not found"
 msgstr ""
 
-#: gui/widgets.py:2633
+#: gui/widgets.py:2634
 msgid "Press Shift+F10 or the Menu key for item actions."
 msgstr ""
 
-#: gui/layout_build.py:2029 gui/preview_controller.py:271 gui/region_controller.py:592
+#: gui/layout_build.py:2030 gui/preview_controller.py:271 gui/region_controller.py:592
 msgid "Preview"
 msgstr ""
 
@@ -2420,19 +2420,19 @@ msgstr ""
 msgid "Preview failed"
 msgstr ""
 
-#: gui/layout_build.py:2279
+#: gui/layout_build.py:2280
 msgid "Preview mask dilation"
 msgstr ""
 
-#: gui/widgets.py:2351
+#: gui/widgets.py:2352
 msgid "Preview source frame"
 msgstr ""
 
-#: gui/layout_build.py:2157
+#: gui/layout_build.py:2158
 msgid "Preview time"
 msgstr ""
 
-#: gui/layout_build.py:2171
+#: gui/layout_build.py:2172
 msgid "Preview timestamp"
 msgstr ""
 
@@ -2460,11 +2460,11 @@ msgstr ""
 msgid "Preview unavailable"
 msgstr ""
 
-#: gui/layout_build.py:298
+#: gui/layout_build.py:299
 msgid "Private, local cleanup"
 msgstr ""
 
-#: gui/layout_build.py:388
+#: gui/layout_build.py:389
 msgid "Process"
 msgstr ""
 
@@ -2472,7 +2472,7 @@ msgstr ""
 msgid "Processing failed"
 msgstr ""
 
-#: gui/layout_build.py:2313
+#: gui/layout_build.py:2314
 msgid "Processing queue"
 msgstr ""
 
@@ -2480,11 +2480,11 @@ msgstr ""
 msgid "Processing timed out"
 msgstr ""
 
-#: gui/layout_build.py:158
+#: gui/layout_build.py:159
 msgid "Profile"
 msgstr ""
 
-#: gui/widgets.py:795
+#: gui/widgets.py:796
 msgid "Progress"
 msgstr ""
 
@@ -2496,11 +2496,11 @@ msgstr ""
 msgid "Providers"
 msgstr ""
 
-#: gui/layout_build.py:2533
+#: gui/layout_build.py:2534
 msgid "Put back the items removed by the last Remove or Clear completed."
 msgstr ""
 
-#: gui/layout_build.py:1573
+#: gui/layout_build.py:1574
 msgid "Quality report sheet (side-by-side PNG comparison)"
 msgstr ""
 
@@ -2512,7 +2512,7 @@ msgstr ""
 msgid "Quality review span"
 msgstr ""
 
-#: gui/app.py:2566
+#: gui/app.py:2567
 msgid "Queue cleared"
 msgstr ""
 
@@ -2520,7 +2520,7 @@ msgstr ""
 msgid "Queue sorted"
 msgstr ""
 
-#: gui/app.py:2740
+#: gui/app.py:2741
 msgid "Queued {count} file with the last job's settings"
 msgid_plural "Queued {count} files with the last job's settings"
 msgstr[0] ""
@@ -2534,23 +2534,23 @@ msgstr ""
 msgid "REVIEW"
 msgstr ""
 
-#: gui/layout_build.py:883
+#: gui/layout_build.py:884
 msgid "RapidOCR model generation"
 msgstr ""
 
-#: gui/layout_build.py:1247
+#: gui/layout_build.py:1248
 msgid "Re-embed translated subtitles after cleanup"
 msgstr ""
 
-#: gui/app.py:2300
+#: gui/app.py:2301
 msgid "Re-queued {name} with the same settings"
 msgstr ""
 
-#: gui/layout_build.py:1557
+#: gui/layout_build.py:1558
 msgid "Read frames ahead in the background"
 msgstr ""
 
-#: gui/layout_build.py:1561
+#: gui/layout_build.py:1562
 msgid "Read upcoming frames in the background so cleanup spends less time waiting on the source file."
 msgstr ""
 
@@ -2558,7 +2558,7 @@ msgstr ""
 msgid "Reading preview frame at {timestamp}..."
 msgstr ""
 
-#: gui/app.py:1209 gui/config.py:206 gui/layout_build.py:2360 gui/layout_build.py:2611 gui/layout_build.py:2622 gui/layout_helpers.py:54 gui/processing_controller.py:1457 gui/processing_controller.py:1492 gui/support_controller.py:836
+#: gui/app.py:1210 gui/config.py:208 gui/layout_build.py:2361 gui/layout_build.py:2612 gui/layout_build.py:2623 gui/layout_helpers.py:54 gui/processing_controller.py:1457 gui/processing_controller.py:1492 gui/support_controller.py:836
 msgid "Ready"
 msgstr ""
 
@@ -2570,7 +2570,7 @@ msgstr ""
 msgid "Ready to preview alignment."
 msgstr ""
 
-#: gui/utils.py:273 gui/widgets.py:2632
+#: gui/utils.py:297 gui/widgets.py:2633
 msgid "Ready to process"
 msgstr ""
 
@@ -2606,15 +2606,15 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
-#: gui/layout_build.py:814
+#: gui/layout_build.py:815
 msgid "Reference length"
 msgstr ""
 
-#: gui/layout_build.py:981
+#: gui/layout_build.py:982
 msgid "Refine with residual optical flow"
 msgstr ""
 
-#: gui/layout_build.py:185
+#: gui/layout_build.py:186
 msgid "Region"
 msgstr ""
 
@@ -2646,7 +2646,7 @@ msgstr ""
 msgid "Region {field} in pixels"
 msgstr ""
 
-#: gui/layout_build.py:974
+#: gui/layout_build.py:975
 msgid "Register each scene's frames to a reference before temporal background recovery. Recommended for pans, zooms, and handheld footage."
 msgstr ""
 
@@ -2662,7 +2662,7 @@ msgstr ""
 msgid "Remote VLM enabled. Video frames are sent to an HTTPS service outside this computer."
 msgstr ""
 
-#: gui/layout_build.py:2482 gui/layout_responsive.py:426 gui/widgets.py:2288
+#: gui/layout_build.py:2483 gui/layout_responsive.py:426 gui/widgets.py:2289
 msgid "Remove"
 msgstr ""
 
@@ -2670,15 +2670,15 @@ msgstr ""
 msgid "Remove all"
 msgstr ""
 
-#: gui/layout_build.py:2538
+#: gui/layout_build.py:2539
 msgid "Remove completed items without deleting their output files."
 msgstr ""
 
-#: gui/layout_build.py:1456
+#: gui/layout_build.py:1457
 msgid "Remove dialogue subtitles (short-lived OCR tracks)"
 msgstr ""
 
-#: gui/widgets.py:2440
+#: gui/widgets.py:2441
 msgid "Remove from queue"
 msgstr ""
 
@@ -2686,11 +2686,11 @@ msgstr ""
 msgid "Remove from video"
 msgstr ""
 
-#: gui/layout_build.py:1466
+#: gui/layout_build.py:1467
 msgid "Remove persistent text (logos, tickers, lower-thirds)"
 msgstr ""
 
-#: gui/layout_build.py:1460
+#: gui/layout_build.py:1461
 msgid "Remove short-lived dialogue text. Persistent logos and lower-thirds are controlled separately below."
 msgstr ""
 
@@ -2698,25 +2698,25 @@ msgstr ""
 msgid "Remove subtitles. Keep the frame."
 msgstr ""
 
-#: gui/layout_build.py:1470
+#: gui/layout_build.py:1471
 msgid "Remove text that stays in one place for about three seconds or longer, such as lower-thirds."
 msgstr ""
 
-#: gui/layout_build.py:2530
+#: gui/layout_build.py:2531
 msgid "Remove the selected item from the queue."
 msgstr ""
 
-#: gui/app.py:2550
+#: gui/app.py:2551
 msgid "Remove {n} item from the batch."
 msgid_plural "Remove {n} items from the batch."
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/app.py:2400
+#: gui/app.py:2401
 msgid "Removed {name} from the queue. Undo is in the queue toolbar."
 msgstr ""
 
-#: gui/config.py:209
+#: gui/config.py:211
 msgid "Removing"
 msgstr ""
 
@@ -2724,23 +2724,23 @@ msgstr ""
 msgid "Removing embedded subtitle tracks..."
 msgstr ""
 
-#: gui/widgets.py:2397
+#: gui/widgets.py:2398
 msgid "Rename output..."
 msgstr ""
 
-#: gui/layout_build.py:2559 gui/layout_responsive.py:439
+#: gui/layout_build.py:2560 gui/layout_responsive.py:439
 msgid "Repeat last"
 msgstr ""
 
-#: gui/widgets.py:2409
+#: gui/widgets.py:2410
 msgid "Repeat with these settings"
 msgstr ""
 
-#: gui/layout_build.py:1205
+#: gui/layout_build.py:1206
 msgid "Replace, add to, or subtract from the native composed mask."
 msgstr ""
 
-#: gui/layout_build.py:492 gui/layout_build.py:793 gui/settings_controller.py:1104
+#: gui/layout_build.py:493 gui/layout_build.py:794 gui/settings_controller.py:1104
 msgid "Reset"
 msgstr ""
 
@@ -2748,7 +2748,7 @@ msgstr ""
 msgid "Reset cleanup settings?"
 msgstr ""
 
-#: gui/layout_build.py:587
+#: gui/layout_build.py:588
 msgid "Reset settings"
 msgstr ""
 
@@ -2756,33 +2756,33 @@ msgstr ""
 msgid "Reset {count} cleanup setting(s) to their defaults"
 msgstr ""
 
-#: gui/app.py:2690
+#: gui/app.py:2691
 msgid "Reset {count} item for retry"
 msgid_plural "Reset {count} items for retry"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/app.py:3020
+#: gui/app.py:3021
 msgid "Restore queue?"
 msgstr ""
 
-#: gui/layout_build.py:592
+#: gui/layout_build.py:593
 msgid "Restore the cleanup settings to their defaults. Presets, output location, saved region and queue are not affected."
 msgstr ""
 
-#: gui/app.py:3162
+#: gui/app.py:3163
 msgid "Restored {count} item from last session"
 msgid_plural "Restored {count} items from last session"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/app.py:2501
+#: gui/app.py:2502
 msgid "Restored {count} queue item"
 msgid_plural "Restored {count} queue items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/layout_build.py:2554 gui/layout_responsive.py:438 gui/quality_controller.py:384
+#: gui/layout_build.py:2555 gui/layout_responsive.py:438 gui/quality_controller.py:384
 msgid "Retry failed"
 msgstr ""
 
@@ -2790,19 +2790,19 @@ msgstr ""
 msgid "Retry suggested"
 msgstr ""
 
-#: gui/widgets.py:2362
+#: gui/widgets.py:2363
 msgid "Retry with suggested settings"
 msgstr ""
 
-#: gui/layout_build.py:1011
+#: gui/layout_build.py:1012
 msgid "Reuse masks on unchanged frames"
 msgstr ""
 
-#: gui/layout_build.py:921
+#: gui/layout_build.py:922
 msgid "Reuse the last mask for N frames. At 5, scheduled OCR drops by up to about 83% on stable footage."
 msgstr ""
 
-#: gui/widgets.py:2370
+#: gui/widgets.py:2371
 msgid "Reveal output folder"
 msgstr ""
 
@@ -2814,7 +2814,7 @@ msgstr ""
 msgid "Review a sample frame to confirm the subtitle region."
 msgstr ""
 
-#: gui/layout_build.py:2318
+#: gui/layout_build.py:2319
 msgid "Review files, progress, and output status in one place."
 msgstr ""
 
@@ -2826,7 +2826,7 @@ msgstr ""
 msgid "Review frame"
 msgstr ""
 
-#: gui/app.py:1641 gui/layout_build.py:2209 gui/mask_correction_controller.py:156 gui/mask_correction_controller.py:167
+#: gui/app.py:1642 gui/layout_build.py:2210 gui/mask_correction_controller.py:156 gui/mask_correction_controller.py:167
 msgid "Review mask"
 msgstr ""
 
@@ -2834,7 +2834,7 @@ msgstr ""
 msgid "Review span"
 msgstr ""
 
-#: gui/widgets.py:2353
+#: gui/widgets.py:2354
 msgid "Review subtitle mask"
 msgstr ""
 
@@ -2842,23 +2842,23 @@ msgstr ""
 msgid "Review text tracks"
 msgstr ""
 
-#: gui/app.py:1149
+#: gui/app.py:1150
 msgid "Run a batch first to repeat its settings."
 msgstr ""
 
-#: gui/layout_build.py:388
+#: gui/layout_build.py:389
 msgid "Run and monitor the batch"
 msgstr ""
 
-#: gui/widgets.py:2436
+#: gui/widgets.py:2437
 msgid "Run burned-in cleanup instead"
 msgstr ""
 
-#: gui/layout_build.py:2223
+#: gui/layout_build.py:2224
 msgid "Run detection and cleanup on one sample frame."
 msgstr ""
 
-#: gui/layout_build.py:1697
+#: gui/layout_build.py:1698
 msgid "Run each job in a separate process"
 msgstr ""
 
@@ -2878,11 +2878,11 @@ msgstr ""
 msgid "STOPPED"
 msgstr ""
 
-#: gui/layout_build.py:217 gui/layout_build.py:218 gui/layout_helpers.py:127
+#: gui/layout_build.py:218 gui/layout_build.py:219 gui/layout_helpers.py:127
 msgid "Same as source"
 msgstr ""
 
-#: gui/layout_build.py:1235
+#: gui/layout_build.py:1236
 msgid "Sample the finished video for visual damage, remaining text, and flicker, then flag results that need review."
 msgstr ""
 
@@ -2894,11 +2894,11 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: gui/layout_build.py:1577
+#: gui/layout_build.py:1578
 msgid "Save a side-by-side source/output image for sampled frames. Also enables the numeric quality report."
 msgstr ""
 
-#: gui/layout_build.py:556
+#: gui/layout_build.py:557
 msgid "Save as..."
 msgstr ""
 
@@ -2980,27 +2980,27 @@ msgstr[1] ""
 msgid "Saved {tracks} moving track(s); {rects} drawn rectangle(s) were not kept because a file uses either tracks or fixed regions, not both"
 msgstr ""
 
-#: gui/layout_build.py:1617
+#: gui/layout_build.py:1618
 msgid "Scales interface text and dependent controls on the next launch."
 msgstr ""
 
-#: gui/layout_build.py:964
+#: gui/layout_build.py:965
 msgid "Scan the first 30 frames and pin the dominant subtitle band before processing."
 msgstr ""
 
-#: gui/layout_build.py:2230
+#: gui/layout_build.py:2231
 msgid "Scan the whole file and review every text track before cleanup."
 msgstr ""
 
-#: gui/config.py:208
+#: gui/config.py:210
 msgid "Scanning"
 msgstr ""
 
-#: gui/app.py:2115
+#: gui/app.py:2116
 msgid "Scanning folders..."
 msgstr ""
 
-#: gui/app.py:2128
+#: gui/app.py:2129
 msgid "Scanning folders... {n} entries checked"
 msgstr ""
 
@@ -3048,19 +3048,19 @@ msgstr ""
 msgid "Select a queue item to enable mask review, test cleanup, and zoom."
 msgstr ""
 
-#: gui/layout_build.py:2041
+#: gui/layout_build.py:2042
 msgid "Select a queue item to inspect its subtitle region."
 msgstr ""
 
-#: gui/app.py:2520
+#: gui/app.py:2521
 msgid "Select a queue item to move"
 msgstr ""
 
-#: gui/app.py:2408
+#: gui/app.py:2409
 msgid "Select a queue item to remove"
 msgstr ""
 
-#: gui/app.py:1168
+#: gui/app.py:1169
 msgid "Select a queue item to remove."
 msgstr ""
 
@@ -3080,15 +3080,15 @@ msgstr ""
 msgid "Select a video/image to define subtitle region"
 msgstr ""
 
-#: gui/app.py:1189
+#: gui/app.py:1190
 msgid "Select an item above the last row to move it down."
 msgstr ""
 
-#: gui/app.py:1182
+#: gui/app.py:1183
 msgid "Select an item below the first row to move it up."
 msgstr ""
 
-#: gui/app.py:2718
+#: gui/app.py:2719
 msgid "Select files to process with the last job's settings"
 msgstr ""
 
@@ -3104,15 +3104,15 @@ msgstr ""
 msgid "Selected manual region"
 msgstr ""
 
-#: gui/layout_build.py:831 gui/queue_view.py:188
+#: gui/layout_build.py:832 gui/queue_view.py:188
 msgid "Sensitivity"
 msgstr ""
 
-#: gui/app.py:1640 gui/layout_build.py:2202 gui/layout_build.py:788
+#: gui/app.py:1641 gui/layout_build.py:2203 gui/layout_build.py:789
 msgid "Set region"
 msgstr ""
 
-#: gui/app.py:1494 gui/layout_build.py:193
+#: gui/app.py:1495 gui/layout_build.py:194
 msgid "Set region..."
 msgstr ""
 
@@ -3120,7 +3120,7 @@ msgstr ""
 msgid "Set subtitle region"
 msgstr ""
 
-#: gui/layout_build.py:308 gui/layout_build.py:310 gui/layout_build.py:315
+#: gui/layout_build.py:309 gui/layout_build.py:311 gui/layout_build.py:316
 msgid "Settings"
 msgstr ""
 
@@ -3140,7 +3140,7 @@ msgstr ""
 msgid "Show walkthrough"
 msgstr ""
 
-#: gui/app.py:1610 gui/layout_build.py:1832
+#: gui/app.py:1611 gui/layout_build.py:1833
 msgid "Show {section} settings."
 msgstr ""
 
@@ -3148,11 +3148,11 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-#: gui/layout_build.py:1015
+#: gui/layout_build.py:1016
 msgid "Skip OCR on frames nearly identical to the last detected one. Static shots can avoid most OCR calls."
 msgstr ""
 
-#: gui/widgets.py:1218 gui/widgets.py:1230
+#: gui/widgets.py:1219 gui/widgets.py:1231
 msgid "Slider"
 msgstr ""
 
@@ -3160,15 +3160,15 @@ msgstr ""
 msgid "Slowest stage"
 msgstr ""
 
-#: gui/layout_build.py:1002
+#: gui/layout_build.py:1003
 msgid "Smooth detection between frames"
 msgstr ""
 
-#: gui/layout_build.py:1006
+#: gui/layout_build.py:1007
 msgid "Smooths per-frame OCR jitter and fills single-frame misses. Recommended."
 msgstr ""
 
-#: gui/layout_build.py:952
+#: gui/layout_build.py:953
 msgid "Soft-blend the removal edge for seamless boundaries."
 msgstr ""
 
@@ -3176,19 +3176,19 @@ msgstr ""
 msgid "Some completed outputs need a closer look. Start with the quality review item, then retry failed items if needed."
 msgstr ""
 
-#: gui/app.py:1205
+#: gui/app.py:1206
 msgid "Some items need attention"
 msgstr ""
 
-#: gui/app.py:2938
+#: gui/app.py:2939
 msgid "Some selected batch options are not supported by this FFmpeg build."
 msgstr ""
 
-#: gui/app.py:2085
+#: gui/app.py:2086
 msgid "Some selected files could not be found"
 msgstr ""
 
-#: gui/layout_build.py:2348
+#: gui/layout_build.py:2349
 msgid "Sort"
 msgstr ""
 
@@ -3196,23 +3196,23 @@ msgstr ""
 msgid "Sorting is disabled while a batch is running"
 msgstr ""
 
-#: gui/layout_build.py:1304
+#: gui/layout_build.py:1305
 msgid "Source"
 msgstr ""
 
-#: gui/app.py:1953
+#: gui/app.py:1954
 msgid "Source frame. Set the subtitle region or review automatic detection."
 msgstr ""
 
-#: gui/layout_build.py:1334
+#: gui/layout_build.py:1335
 msgid "Source language tag"
 msgstr ""
 
-#: gui/layout_build.py:228
+#: gui/layout_build.py:229
 msgid "Start"
 msgstr ""
 
-#: gui/layout_build.py:1416
+#: gui/layout_build.py:1417
 msgid "Start (s)"
 msgstr ""
 
@@ -3224,7 +3224,7 @@ msgstr ""
 msgid "Start batch"
 msgstr ""
 
-#: gui/layout_build.py:228 gui/layout_build.py:229 gui/layout_build.py:234 gui/layout_build.py:2543 gui/layout_build.py:506
+#: gui/layout_build.py:229 gui/layout_build.py:230 gui/layout_build.py:235 gui/layout_build.py:2544 gui/layout_build.py:507
 msgid "Start cleanup"
 msgstr ""
 
@@ -3232,7 +3232,7 @@ msgstr ""
 msgid "Start frame"
 msgstr ""
 
-#: gui/layout_build.py:2435
+#: gui/layout_build.py:2436
 msgid "Status"
 msgstr ""
 
@@ -3240,7 +3240,7 @@ msgstr ""
 msgid "Status (pending first)"
 msgstr ""
 
-#: gui/app.py:1113
+#: gui/app.py:1114
 msgid "Stop is already in progress."
 msgstr ""
 
@@ -3256,23 +3256,23 @@ msgstr ""
 msgid "Stop the active batch before preparing a retry"
 msgstr ""
 
-#: gui/app.py:2668
+#: gui/app.py:2669
 msgid "Stop the active batch before retrying failed items"
 msgstr ""
 
-#: gui/app.py:2711
+#: gui/app.py:2712
 msgid "Stop the active batch first"
 msgstr ""
 
-#: gui/app.py:2543
+#: gui/app.py:2544
 msgid "Stop the batch before clearing the queue"
 msgstr ""
 
-#: gui/config.py:214
+#: gui/config.py:216
 msgid "Stopped"
 msgstr ""
 
-#: gui/app.py:2990
+#: gui/app.py:2991
 msgid "Stopped {name}"
 msgstr ""
 
@@ -3280,7 +3280,7 @@ msgstr ""
 msgid "Stopping after the current step. Finished outputs stay on disk."
 msgstr ""
 
-#: gui/app.py:2262
+#: gui/app.py:2263
 msgid "Stopping {name}"
 msgstr ""
 
@@ -3288,11 +3288,11 @@ msgstr ""
 msgid "Stopping..."
 msgstr ""
 
-#: gui/layout_build.py:1480
+#: gui/layout_build.py:1481
 msgid "Stops karaoke captions leaking original text through the gaps between syllables."
 msgstr ""
 
-#: gui/layout_build.py:1587
+#: gui/layout_build.py:1588
 msgid "Structured JSON log"
 msgstr ""
 
@@ -3300,11 +3300,11 @@ msgstr ""
 msgid "SubRip subtitles"
 msgstr ""
 
-#: gui/layout_build.py:671 gui/queue_view.py:169
+#: gui/layout_build.py:672 gui/queue_view.py:169
 msgid "Subtitle language"
 msgstr ""
 
-#: gui/layout_build.py:185 gui/layout_build.py:201 gui/layout_build.py:203 gui/layout_build.py:707
+#: gui/layout_build.py:186 gui/layout_build.py:202 gui/layout_build.py:204 gui/layout_build.py:708
 msgid "Subtitle region"
 msgstr ""
 
@@ -3336,7 +3336,7 @@ msgstr ""
 msgid "Surya is GPL-licensed: install it yourself and set VSR_ALLOW_GPL=1, or the run uses the automatic cascade"
 msgstr ""
 
-#: gui/layout_build.py:799
+#: gui/layout_build.py:800
 msgid "Switch to LaMa"
 msgstr ""
 
@@ -3348,7 +3348,7 @@ msgstr ""
 msgid "Switched to the {profile} profile"
 msgstr ""
 
-#: gui/layout_build.py:1630 gui/layout_build.py:1645 gui/support_controller.py:797
+#: gui/layout_build.py:1631 gui/layout_build.py:1646 gui/support_controller.py:797
 msgid "System"
 msgstr ""
 
@@ -3356,31 +3356,31 @@ msgstr ""
 msgid "System and runtime status."
 msgstr ""
 
-#: gui/layout_build.py:1320
+#: gui/layout_build.py:1321
 msgid "Target"
 msgstr ""
 
-#: gui/layout_build.py:1336
+#: gui/layout_build.py:1337
 msgid "Target language tag"
 msgstr ""
 
-#: gui/app.py:1441 gui/app.py:1553 gui/layout_build.py:166
+#: gui/app.py:1442 gui/app.py:1554 gui/layout_build.py:167
 msgid "Temporal"
 msgstr ""
 
-#: gui/layout_build.py:1719
+#: gui/layout_build.py:1720
 msgid "Temporary, mask, checkpoint, and resume files"
 msgstr ""
 
-#: gui/app.py:1642 gui/layout_build.py:2217
+#: gui/app.py:1643 gui/layout_build.py:2218
 msgid "Test cleanup"
 msgstr ""
 
-#: gui/app.py:2258
+#: gui/app.py:2259
 msgid "That item is not running"
 msgstr ""
 
-#: gui/app.py:1115
+#: gui/app.py:1116
 msgid "The batch is already running."
 msgstr ""
 
@@ -3428,15 +3428,15 @@ msgstr ""
 msgid "The processing worker stopped unexpectedly"
 msgstr ""
 
-#: gui/app.py:2061
+#: gui/app.py:2062
 msgid "The queue is already full (500 items max)"
 msgstr ""
 
-#: gui/app.py:1141
+#: gui/app.py:1142
 msgid "The queue is empty - add media to get started."
 msgstr ""
 
-#: gui/app.py:3287 gui/app.py:3296
+#: gui/app.py:3288 gui/app.py:3297
 msgid "The release link could not be opened"
 msgstr ""
 
@@ -3480,11 +3480,11 @@ msgstr ""
 msgid "The {profile} model is ready."
 msgstr ""
 
-#: gui/app.py:2695
+#: gui/app.py:2696
 msgid "There are no failed items to retry"
 msgstr ""
 
-#: gui/app.py:2475
+#: gui/app.py:2476
 msgid "There is nothing to undo"
 msgstr ""
 
@@ -3492,7 +3492,7 @@ msgstr ""
 msgid "These apply to this queued item only and survive a global settings change."
 msgstr ""
 
-#: gui/utils.py:559
+#: gui/utils.py:583
 msgid "This FFmpeg build does not report a release version, so it cannot be checked against the required {floor} or newer. Install a stable release build."
 msgstr ""
 
@@ -3500,7 +3500,7 @@ msgstr ""
 msgid "This restores {count} setting(s) to their defaults."
 msgstr ""
 
-#: gui/app.py:2508
+#: gui/app.py:2509
 msgid "Those queue items are already back"
 msgstr ""
 
@@ -3558,7 +3558,7 @@ msgstr ""
 msgid "Total time {elapsed}, {count} item{suffix} processed"
 msgstr ""
 
-#: gui/app.py:1637 gui/layout_build.py:2225 gui/track_plan_controller.py:275
+#: gui/app.py:1638 gui/layout_build.py:2226 gui/track_plan_controller.py:275
 msgid "Track plan"
 msgstr ""
 
@@ -3582,15 +3582,15 @@ msgstr ""
 msgid "Translation"
 msgstr ""
 
-#: gui/layout_build.py:1364
+#: gui/layout_build.py:1365
 msgid "Translator command"
 msgstr ""
 
-#: gui/layout_build.py:1411
+#: gui/layout_build.py:1412
 msgid "Trim (videos only)"
 msgstr ""
 
-#: gui/layout_build.py:1069
+#: gui/layout_build.py:1070
 msgid "Try FFmpeg D3D12 acceleration (experimental)"
 msgstr ""
 
@@ -3598,11 +3598,11 @@ msgstr ""
 msgid "Try a shorter filename search, or clear the filter to see the full batch again."
 msgstr ""
 
-#: gui/layout_build.py:1531
+#: gui/layout_build.py:1532
 msgid "Try hardware video decoding for faster input. The app falls back to software decoding if needed."
 msgstr ""
 
-#: gui/layout_build.py:2401
+#: gui/layout_build.py:2402
 msgid "Type a filename to hide non-matching queue items"
 msgstr ""
 
@@ -3618,7 +3618,7 @@ msgstr ""
 msgid "Undid region edit"
 msgstr ""
 
-#: gui/layout_build.py:2500 gui/mask_correction_controller.py:214 gui/region_controller.py:721
+#: gui/layout_build.py:2501 gui/mask_correction_controller.py:214 gui/region_controller.py:721
 msgid "Undo"
 msgstr ""
 
@@ -3626,7 +3626,7 @@ msgstr ""
 msgid "Undo removal"
 msgstr ""
 
-#: gui/layout_build.py:2501
+#: gui/layout_build.py:2502
 msgid "Undo the last queue removal"
 msgstr ""
 
@@ -3634,23 +3634,23 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: gui/layout_build.py:2510
+#: gui/layout_build.py:2511
 msgid "Up"
 msgstr ""
 
-#: gui/app.py:3201
+#: gui/app.py:3202
 msgid "Update available: {tag}"
 msgstr ""
 
-#: gui/app.py:3212 gui/app.py:3216 gui/app.py:3234
+#: gui/app.py:3213 gui/app.py:3217 gui/app.py:3235
 msgid "Update {tag} is available"
 msgstr ""
 
-#: gui/layout_build.py:716
+#: gui/layout_build.py:717
 msgid "Use a fixed subtitle region"
 msgstr ""
 
-#: gui/layout_build.py:1252
+#: gui/layout_build.py:1253
 msgid "Use a provided translated SRT, or send OCR/Whisper cues to a local translation command. VSR itself does not contact a translation service; the command you choose controls text handling."
 msgstr ""
 
@@ -3658,7 +3658,7 @@ msgstr ""
 msgid "Use a short name you will recognize later. Saving to an existing user preset name will update it."
 msgstr ""
 
-#: gui/layout_build.py:936
+#: gui/layout_build.py:937
 msgid "Use local glyph contrast and a soft distance-transform edge. Changing Mask dilate turns this off."
 msgstr ""
 
@@ -3666,11 +3666,11 @@ msgstr ""
 msgid "Use motion keyframes to time polygon regions"
 msgstr ""
 
-#: gui/layout_build.py:1755
+#: gui/layout_build.py:1756
 msgid "Use system"
 msgstr ""
 
-#: gui/layout_build.py:1062
+#: gui/layout_build.py:1063
 msgid "Use the GPU's media encoder when available. The app retries with CPU encoding if it fails."
 msgstr ""
 
@@ -3678,7 +3678,7 @@ msgstr ""
 msgid "Use x,y pairs separated by semicolons; at least three vertices are required."
 msgstr ""
 
-#: gui/layout_build.py:724
+#: gui/layout_build.py:725
 msgid "Use your saved region as the complete mask with any cleanup profile."
 msgstr ""
 
@@ -3686,7 +3686,7 @@ msgstr ""
 msgid "User preset"
 msgstr ""
 
-#: gui/layout_build.py:1660
+#: gui/layout_build.py:1661
 msgid "Uses the system language or a compiled catalog on the next launch."
 msgstr ""
 
@@ -3718,7 +3718,7 @@ msgstr ""
 msgid "Values below this floor use normal inpainting."
 msgstr ""
 
-#: gui/layout_build.py:1035
+#: gui/layout_build.py:1036
 msgid "Vertical text mode (Japanese tategaki / classical Chinese)"
 msgstr ""
 
@@ -3726,15 +3726,15 @@ msgstr ""
 msgid "Vertices"
 msgstr ""
 
-#: gui/utils.py:589
+#: gui/utils.py:613
 msgid "Video ({ext}) - {size}"
 msgstr ""
 
-#: gui/widgets.py:2149
+#: gui/widgets.py:2150
 msgid "Video Files"
 msgstr ""
 
-#: gui/layout_build.py:271
+#: gui/layout_build.py:272
 msgid "Video Subtitle Remover Pro"
 msgstr ""
 
@@ -3742,11 +3742,11 @@ msgstr ""
 msgid "Video files"
 msgstr ""
 
-#: gui/widgets.py:2051
+#: gui/widgets.py:2052
 msgid "Videos and images supported"
 msgstr ""
 
-#: gui/app.py:2416
+#: gui/app.py:2417
 msgid "Wait for the active batch to finish before clearing completed items"
 msgstr ""
 
@@ -3758,7 +3758,7 @@ msgstr ""
 msgid "Wait for the active batch to finish before editing regions."
 msgstr ""
 
-#: gui/app.py:2514
+#: gui/app.py:2515
 msgid "Wait for the active batch to finish before reordering the queue"
 msgstr ""
 
@@ -3766,19 +3766,19 @@ msgstr ""
 msgid "Wait for the active batch to finish before resetting"
 msgstr ""
 
-#: gui/app.py:2479
+#: gui/app.py:2480
 msgid "Wait for the active batch to finish before undoing"
 msgstr ""
 
-#: gui/app.py:2388
+#: gui/app.py:2389
 msgid "Wait for the active item to finish before removing it"
 msgstr ""
 
-#: gui/app.py:1132 gui/app.py:1140 gui/app.py:1148 gui/app.py:1155 gui/app.py:1167 gui/app.py:1175
+#: gui/app.py:1133 gui/app.py:1141 gui/app.py:1149 gui/app.py:1156 gui/app.py:1168 gui/app.py:1176
 msgid "Wait for the current batch to finish."
 msgstr ""
 
-#: gui/layout_build.py:2054 gui/preview_controller.py:319 gui/preview_controller.py:417
+#: gui/layout_build.py:2055 gui/preview_controller.py:319 gui/preview_controller.py:417
 msgid "Waiting"
 msgstr ""
 
@@ -3794,7 +3794,7 @@ msgstr ""
 msgid "Welcome to {app}"
 msgstr ""
 
-#: gui/layout_build.py:1713
+#: gui/layout_build.py:1714
 msgid "When enabled, checks GitHub Releases for a newer version on launch. Off by default; no telemetry."
 msgstr ""
 
@@ -3802,7 +3802,7 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: gui/layout_build.py:1073
+#: gui/layout_build.py:1074
 msgid "Windows only. Requires FFmpeg 8.1 or newer and uses D3D12 only after a byte-valid runtime test; NVENC, QSV, AMF, or CPU encoding remains the automatic fallback."
 msgstr ""
 
@@ -3810,7 +3810,7 @@ msgstr ""
 msgid "Wipe"
 msgstr ""
 
-#: gui/layout_build.py:2067
+#: gui/layout_build.py:2068
 msgid "Wipe between the source frame and cleaned output."
 msgstr ""
 
@@ -3822,7 +3822,7 @@ msgstr ""
 msgid "Work directory selected for temporary and resume files"
 msgstr ""
 
-#: gui/layout_build.py:376
+#: gui/layout_build.py:377
 msgid "Workflow"
 msgstr ""
 
@@ -3830,23 +3830,23 @@ msgstr ""
 msgid "Worst sampled frame: {frame} in {name} (SSIM {ssim:.4f})."
 msgstr ""
 
-#: gui/layout_build.py:582
+#: gui/layout_build.py:583
 msgid "Write a copy of the current settings this version can open."
 msgstr ""
 
-#: gui/layout_build.py:1591
+#: gui/layout_build.py:1592
 msgid "Write a structured JSON-lines log alongside the text log. Useful for long batch runs and scripted post-processing."
 msgstr ""
 
-#: gui/layout_build.py:566
+#: gui/layout_build.py:567
 msgid "Write the current preset to a shareable JSON file."
 msgstr ""
 
-#: gui/layout_build.py:1140
+#: gui/layout_build.py:1141
 msgid "Writes an .srt file next to the output using OCR text and timings."
 msgstr ""
 
-#: gui/layout_build.py:1149
+#: gui/layout_build.py:1150
 msgid "Writes an exact grayscale matte and versioned timestamp manifest alongside the output."
 msgstr ""
 
@@ -3862,23 +3862,23 @@ msgstr ""
 msgid "[{current}/{total}] {app} v{version}"
 msgstr ""
 
-#: gui/app.py:2430
+#: gui/app.py:2431
 msgid "clearing completed items"
 msgstr ""
 
-#: gui/widgets.py:2115
+#: gui/widgets.py:2116
 msgid "disabled"
 msgstr ""
 
-#: gui/widgets.py:2117
+#: gui/widgets.py:2118
 msgid "drag and drop available"
 msgstr ""
 
-#: gui/widgets.py:2115
+#: gui/widgets.py:2116
 msgid "enabled"
 msgstr ""
 
-#: gui/widgets.py:2116 gui/widgets.py:2628
+#: gui/widgets.py:2117 gui/widgets.py:2629
 msgid "focused"
 msgstr ""
 
@@ -3886,11 +3886,11 @@ msgstr ""
 msgid "invalid endpoint"
 msgstr ""
 
-#: gui/widgets.py:2627
+#: gui/widgets.py:2628
 msgid "not selected"
 msgstr ""
 
-#: gui/layout_build.py:1017
+#: gui/layout_build.py:1018
 msgid "pHash distance"
 msgstr ""
 
@@ -3898,15 +3898,15 @@ msgstr ""
 msgid "ready"
 msgstr ""
 
-#: gui/app.py:2398
+#: gui/app.py:2399
 msgid "removal"
 msgstr ""
 
-#: gui/utils.py:780
+#: gui/utils.py:804
 msgid "request"
 msgstr ""
 
-#: gui/widgets.py:2627
+#: gui/widgets.py:2628
 msgid "selected"
 msgstr ""
 
@@ -3934,7 +3934,7 @@ msgstr[1] ""
 msgid "{count} earlier corrections"
 msgstr ""
 
-#: gui/utils.py:632
+#: gui/utils.py:656
 msgid "{count} embedded subtitle track: {names}"
 msgid_plural "{count} embedded subtitle tracks: {names}"
 msgstr[0] ""
@@ -3944,7 +3944,7 @@ msgstr[1] ""
 msgid "{count} error{suffix}"
 msgstr ""
 
-#: gui/app.py:1195
+#: gui/app.py:1196
 msgid "{count} queued and ready to process"
 msgstr ""
 
@@ -3968,15 +3968,15 @@ msgstr ""
 msgid "{engine}: {n} detected"
 msgstr ""
 
-#: gui/utils.py:592
+#: gui/utils.py:616
 msgid "{ext} - {size}"
 msgstr ""
 
-#: gui/app.py:969
+#: gui/app.py:970
 msgid "{gpu} found, but this build runs on the CPU. The NVIDIA download uses it."
 msgstr ""
 
-#: gui/app.py:3262
+#: gui/app.py:3263
 msgid "{gpu} is installed, but this build runs on the CPU. The NVIDIA download uses the card."
 msgstr ""
 
@@ -3992,23 +3992,23 @@ msgstr ""
 msgid "{mode} recovers pixels from other frames, and a fixed manual region looks the same in every frame, so the whole region will be filled by cv2 instead."
 msgstr ""
 
-#: gui/app.py:2970
+#: gui/app.py:2971
 msgid "{name} completed; quality review recommended"
 msgstr ""
 
-#: gui/app.py:2979
+#: gui/app.py:2980
 msgid "{name} needs attention: {detail}"
 msgstr ""
 
-#: gui/app.py:2014
+#: gui/app.py:2015
 msgid "{name}: {action}"
 msgstr ""
 
-#: gui/app.py:2993
+#: gui/app.py:2994
 msgid "{name}: {detail}"
 msgstr ""
 
-#: gui/app.py:393
+#: gui/app.py:394
 msgid "{n} active item will be cancelled."
 msgid_plural "{n} active items will be cancelled."
 msgstr[0] ""
@@ -4018,7 +4018,7 @@ msgstr[1] ""
 msgid "{n} done"
 msgstr ""
 
-#: gui/layout_build.py:2344 gui/queue_view.py:286 gui/queue_view.py:421
+#: gui/layout_build.py:2345 gui/queue_view.py:286 gui/queue_view.py:421
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
@@ -4036,7 +4036,7 @@ msgid_plural "{n} need attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/app.py:3013
+#: gui/app.py:3014
 msgid "{n} queued item from last session"
 msgid_plural "{n} queued items from last session"
 msgstr[0] ""
@@ -4066,7 +4066,7 @@ msgid_plural "{n} tracks selected for removal"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gui/widgets.py:796
+#: gui/widgets.py:797
 msgid "{percent} percent"
 msgstr ""
 
@@ -4078,11 +4078,11 @@ msgstr ""
 msgid "{stage} took the most time in this run. Open the report to review timing for each processing stage."
 msgstr ""
 
-#: gui/utils.py:779
+#: gui/utils.py:803
 msgid "{summary}  [fallback from {device}]"
 msgstr ""
 
-#: gui/widgets.py:1223
+#: gui/widgets.py:1224
 msgid "{value} (range {low} to {high})"
 msgstr ""
 
