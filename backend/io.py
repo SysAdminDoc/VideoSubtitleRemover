@@ -915,8 +915,12 @@ def _parse_frame_timing_csv(text: str) -> List[dict]:
     return frames
 
 
-# A pretty-printed JSON frame record costs 70-110 bytes; the compact CSV
-# form below costs about 20. The old JSON probe ran under the shared 8 MiB
+# A pretty-printed JSON frame record costs 70-110 bytes. The named compact
+# rows below are not much smaller: measured 2026-11-30 at about 100 bytes a
+# frame (14,935 bytes for 150 frames), and a frame carrying side data (SEI,
+# closed captions) adds a `side_datum/...` field to its row. At 256 MiB that
+# still covers about 2.7 million frames, 31 hours at 24 fps or 12 at 60 fps,
+# before the cap binds. The old JSON probe ran under the shared 8 MiB
 # output cap, and that collector trims from the *head* (it was built for
 # stderr tails), so any video past roughly 80k frames -- about 45 minutes at
 # 30 fps -- lost the start of its own JSON document and failed to parse.
