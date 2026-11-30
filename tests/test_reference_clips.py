@@ -20,6 +20,8 @@ The committed corpus in ``tests/clips`` adds 10 deterministic MIT fixtures for
 motion-heavy, karaoke, vertical text, HDR-like ramps, thin/thick font, dissolve,
 shadow, and time-ranged layouts. Those clips carry source SHA-256 values,
 decoded output-frame SHA-256 baselines, and PSNR/SSIM floors in the manifest.
+A clip may also name a ``clean_reference``, its uncaptioned original, so the
+fill is scored against what was really behind the text.
 
 Skipped when ffmpeg is missing (the lossless intermediate path needs
 it). Designed to run as part of the standard `python -m unittest
@@ -936,6 +938,8 @@ class RealClipManifestTests(unittest.TestCase):
         allowed = {"manifest.json"}
         for clip in data["clips"]:
             allowed.add(clip["filename"])
+            if clip.get("clean_reference"):
+                allowed.add(clip["clean_reference"])
         for path in clips_dir.iterdir():
             if path.is_file():
                 self.assertIn(
@@ -996,6 +1000,114 @@ class RealClipManifestTests(unittest.TestCase):
             manifest.write_text(json.dumps({"clips": [entry]}), encoding="utf-8")
             with self.assertRaisesRegex(ReferenceCorpusError, "does not match"):
                 reference_manifest_entries(manifest, root)
+
+    def test_a_clean_reference_must_exist_and_match_its_hash(self):
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            clip = root / "real_sample.mkv"
+            clip.write_bytes(b"captioned excerpt placeholder")
+            clean = root / "real_sample_clean.mkv"
+            entry = {
+                "filename": clip.name,
+                "license": "CC0-1.0",
+                "contributor": "unit-test",
+                "sha256": hashlib.sha256(clip.read_bytes()).hexdigest(),
+                "failure_category": REFERENCE_CORPUS_CATEGORY,
+                "config": {"mode": "sttn", "subtitle_area": [0, 0, 8, 8]},
+                "metric_floors": {"psnr": 0.0, "ssim": 0.0},
+                "baseline": {"output_frames_sha256": "0" * 64},
+                "clean_reference": clean.name,
+                "clean_reference_sha256": "1" * 64,
+            }
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"clips": [entry]}), encoding="utf-8")
+
+            # A clean original that is named but absent would silently drop
+            # every score that depends on it.
+            with self.assertRaisesRegex(ReferenceCorpusError,
+                                        "clean reference is missing"):
+                reference_manifest_entries(manifest, root)
+
+            clean.write_bytes(b"uncaptioned excerpt placeholder")
+            with self.assertRaisesRegex(ReferenceCorpusError,
+                                        "clean reference sha256 mismatch"):
+                reference_manifest_entries(manifest, root)
+
+            entry["clean_reference_sha256"] = hashlib.sha256(
+                clean.read_bytes()).hexdigest()
+            manifest.write_text(json.dumps({"clips": [entry]}), encoding="utf-8")
+            entries = reference_manifest_entries(manifest, root)
+            self.assertEqual(entries[0]["clean_reference_path"], str(clean))
+
+            entry["clean_reference"] = "../outside.mkv"
+            manifest.write_text(json.dumps({"clips": [entry]}), encoding="utf-8")
+            with self.assertRaises(ReferenceCorpusError):
+                reference_manifest_entries(manifest, root)
+
+    @unittest.skipUnless(_have_ffmpeg(), "ffmpeg not on PATH")
+    def test_clean_reference_scores_the_fill_against_the_true_background(self):
+        from backend.reference_corpus import clean_reference_metrics
+
+        rng = np.random.default_rng(7)
+        fps = 10.0
+        clean = [rng.integers(0, 256, (48, 64, 3), dtype=np.uint8)
+                 for _ in range(10)]
+        captioned = []
+        for index, frame in enumerate(clean):
+            frame = frame.copy()
+            if 0.2 <= index / fps < 0.6:
+                frame[30:44, 8:56] = 255
+            captioned.append(frame)
+        close_fill = [
+            np.clip(frame.astype(np.int16) + 3, 0, 255).astype(np.uint8)
+            for frame in clean
+        ]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            entry = {
+                "path": str(_write_synthetic(root / "input.mkv", captioned, fps)),
+                "clean_reference_path": str(
+                    _write_synthetic(root / "clean.mkv", clean, fps)),
+                "config": {"subtitle_region_spans": [
+                    {"rect": [8, 30, 56, 44], "start": 0.2, "end": 0.6}]},
+            }
+            filled = clean_reference_metrics(
+                entry, _write_synthetic(root / "filled.mkv", close_fill, fps))
+            untouched = clean_reference_metrics(entry, entry["path"])
+
+        def pooled_psnr(outputs, references, box=None):
+            squared, count = 0.0, 0
+            for out, ref in zip(outputs, references):
+                if box is not None:
+                    out, ref = out[box], ref[box]
+                diff = out.astype(np.float64) - ref
+                squared += float(np.square(diff).sum())
+                count += diff.size
+            return 10.0 * np.log10(255.0 ** 2 / (squared / count))
+
+        box = (slice(30, 44), slice(8, 56))
+        self.assertEqual(filled["clean_frames"], 10)
+        # Only frames 2-5 show the caption, so only they score the ROI.
+        self.assertEqual(filled["clean_roi_samples"], 4)
+        self.assertGreater(filled["clean_roi_psnr"],
+                           filled["input_clean_roi_psnr"] + 10.0)
+        self.assertGreater(filled["clean_roi_ssim"],
+                           filled["input_clean_roi_ssim"])
+        # Leaving the text in place scores exactly like the input does.
+        self.assertAlmostEqual(untouched["clean_roi_psnr"],
+                               untouched["input_clean_roi_psnr"])
+        self.assertAlmostEqual(
+            untouched["input_clean_roi_psnr"],
+            pooled_psnr(captioned[2:6], clean[2:6], box), places=4)
+        # PSNR pools the error over the whole clip. Six frames that match
+        # exactly must not lift the score of the four that carry text.
+        self.assertAlmostEqual(untouched["clean_psnr"],
+                               pooled_psnr(captioned, clean), places=4)
+        self.assertLess(untouched["clean_psnr"], 60.0)
+        self.assertAlmostEqual(filled["clean_psnr"],
+                               pooled_psnr(close_fill, clean), places=4)
 
     def test_edge_case_issue_template_collects_intake_metadata(self):
         template = _ROOT / ".github" / "ISSUE_TEMPLATE" / "edge_case.yml"

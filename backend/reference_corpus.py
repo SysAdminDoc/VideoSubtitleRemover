@@ -215,6 +215,26 @@ def _validate_real_clip_source(entry: Mapping[str, object], filename: str) -> No
         )
 
 
+def _verified_clean_reference(entry: Mapping[str, object], filename: str,
+                              root: Path) -> Path:
+    clean_name = _safe_manifest_filename(entry.get("clean_reference"))
+    clean_path = root / clean_name
+    if not clean_path.is_file():
+        raise ReferenceCorpusError(
+            f"reference clip {filename} clean reference is missing: {clean_name}"
+        )
+    expected = str(entry.get("clean_reference_sha256") or "").strip().lower()
+    if not _valid_sha256(expected):
+        raise ReferenceCorpusError(
+            f"reference clip {filename} clean reference has invalid sha256"
+        )
+    if sha256_file(clean_path) != expected:
+        raise ReferenceCorpusError(
+            f"reference clip {filename} clean reference sha256 mismatch"
+        )
+    return clean_path
+
+
 def reference_manifest_entries(
     manifest_path: Path | str = DEFAULT_MANIFEST,
     clips_dir: Path | str | None = None,
@@ -269,6 +289,9 @@ def reference_manifest_entries(
             )
         enriched = dict(entry)
         enriched["path"] = str(path)
+        if entry.get("clean_reference"):
+            enriched["clean_reference_path"] = str(
+                _verified_clean_reference(entry, filename, root))
         entries.append(enriched)
     return entries
 
@@ -520,6 +543,122 @@ def _metric_value(metrics: Mapping[str, object], name: str) -> Optional[float]:
     return None
 
 
+# Reported for a pooled squared error of exactly zero, where PSNR has no
+# finite value; matches the ceiling OpenCV's cv2.PSNR uses.
+PSNR_IDENTICAL = 361.201999
+
+CLEAN_REFERENCE_METRICS = (
+    "clean_psnr",
+    "clean_ssim",
+    "clean_roi_psnr",
+    "clean_roi_ssim",
+    "input_clean_roi_psnr",
+    "input_clean_roi_ssim",
+)
+
+
+def _caption_windows(config: Mapping[str, object]) -> list:
+    """(rect, start_s, end_s) for every region the clip masks."""
+    windows = []
+    spans = config.get("subtitle_region_spans") or []
+    for span in spans:  # type: ignore[union-attr]
+        windows.append((
+            _coerce_rect(span["rect"]),
+            float(span.get("start", 0.0)),
+            float(span.get("end", 0.0)),
+        ))
+    if not windows and config.get("subtitle_area"):
+        windows.append((_coerce_rect(config["subtitle_area"]), 0.0, float("inf")))
+    return windows
+
+
+def clean_reference_metrics(entry: Mapping[str, object],
+                            output_path: Path | str) -> dict:
+    """Score the output against the clean frames the captions were burned on.
+
+    The quality report can only compare the output with the subtitled input,
+    which measures how much changed rather than whether the fill matches
+    what was behind the text. A clip that ships its clean original gets
+    full-frame scores over every frame, and ROI scores inside each caption
+    rectangle while that caption is on screen. The same ROI scores for the
+    untouched input are reported beside them as the starting point. PSNR is
+    computed from the squared error pooled over all scored pixels, SSIM is
+    the mean over frames (or over ROI samples).
+    """
+    from backend.io import open_video_capture
+    from backend.quality import _ssim
+
+    clean_path = entry.get("clean_reference_path")
+    if not clean_path:
+        return {}
+    windows = _caption_windows(entry.get("config") or {})  # type: ignore[arg-type]
+    output_cap = open_video_capture(str(output_path))
+    clean_cap = open_video_capture(str(clean_path))
+    input_cap = open_video_capture(str(entry["path"]))
+    # PSNR pools the squared error over every scored pixel before taking the
+    # log. A mean of per-frame PSNR lets frames that match exactly (cv2
+    # reports 361 dB there) swamp the frames the captions actually touched.
+    full = {"sq": 0.0, "n": 0, "ssim": []}
+    roi = {name: {"sq": 0.0, "n": 0, "ssim": []} for name in ("output", "input")}
+    frames = 0
+    try:
+        fps = float(clean_cap.get(cv2.CAP_PROP_FPS) or 0.0)
+        if fps <= 0:
+            raise ReferenceCorpusError(f"clean reference has no frame rate: {clean_path}")
+        while True:
+            ok_out, out = output_cap.read()
+            ok_clean, clean = clean_cap.read()
+            ok_in, src = input_cap.read()
+            if not (ok_out and ok_clean and ok_in):
+                break
+            if out.shape != clean.shape or src.shape != clean.shape:
+                raise ReferenceCorpusError(
+                    "clean reference, input and output frame sizes differ")
+            diff = out.astype(np.float64) - clean
+            full["sq"] += float(np.square(diff).sum())
+            full["n"] += diff.size
+            full["ssim"].append(_ssim(out, clean))
+            t = frames / fps
+            for (x1, y1, x2, y2), start, end in windows:
+                if not start <= t < end:
+                    continue
+                ref = clean[y1:y2, x1:x2]
+                for name, frame in (("output", out), ("input", src)):
+                    patch = frame[y1:y2, x1:x2]
+                    patch_diff = patch.astype(np.float64) - ref
+                    roi[name]["sq"] += float(np.square(patch_diff).sum())
+                    roi[name]["n"] += patch_diff.size
+                    roi[name]["ssim"].append(_ssim(patch, ref))
+            frames += 1
+    finally:
+        for cap in (output_cap, clean_cap, input_cap):
+            cap.release()
+    if not frames:
+        raise ReferenceCorpusError(f"clean reference decoded no frames: {clean_path}")
+
+    def _psnr(totals):
+        if not totals["n"]:
+            return None
+        mse = totals["sq"] / totals["n"]
+        if mse <= 0.0:
+            return PSNR_IDENTICAL
+        return round(float(10.0 * np.log10(255.0 ** 2 / mse)), 6)
+
+    def _mean(values):
+        return round(float(np.mean(values)), 6) if values else None
+
+    return {
+        "clean_psnr": _psnr(full),
+        "clean_ssim": _mean(full["ssim"]),
+        "clean_roi_psnr": _psnr(roi["output"]),
+        "clean_roi_ssim": _mean(roi["output"]["ssim"]),
+        "input_clean_roi_psnr": _psnr(roi["input"]),
+        "input_clean_roi_ssim": _mean(roi["input"]["ssim"]),
+        "clean_frames": frames,
+        "clean_roi_samples": len(roi["output"]["ssim"]),
+    }
+
+
 def run_reference_clip(entry: Mapping[str, object], output_dir: Path | str) -> dict:
     source = Path(str(entry["path"]))
     output_root = Path(output_dir)
@@ -529,8 +668,10 @@ def run_reference_clip(entry: Mapping[str, object], output_dir: Path | str) -> d
     remover = _deterministic_remover(config)
     ok = remover.process_video(str(source), str(output_path))
     actual_output = Path(remover.last_output_path or output_path)
-    metrics = remover.last_quality_report or {}
+    metrics = dict(remover.last_quality_report or {})
     digest = decoded_frame_digest(actual_output) if ok else None
+    if ok:
+        metrics.update(clean_reference_metrics(entry, actual_output))
 
     failures: list[str] = []
     if not ok:
@@ -572,7 +713,8 @@ def run_reference_clip(entry: Mapping[str, object], output_dir: Path | str) -> d
                 "temporal_flicker_score", "temporal_consistency",
                 "mask_local_temporal_score", "outside_mask_color_drift",
                 "residual_text_score", "samples", "tag",
-            )
+            ) + CLEAN_REFERENCE_METRICS + ("clean_frames", "clean_roi_samples")
+            if key in metrics or not key.startswith(("clean", "input_clean"))
         },
     }
 
