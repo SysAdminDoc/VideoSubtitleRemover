@@ -33,7 +33,6 @@ import os
 import platform
 import re
 import statistics
-import subprocess
 import sys
 import time
 import urllib.request
@@ -45,6 +44,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend import whisper_fallback as wf  # noqa: E402
+from backend.subprocess_policy import run_process  # noqa: E402
 
 SCHEMA = "vsr.whisper_backend_benchmark.v1"
 LIBRISPEECH_ROWS = (
@@ -106,7 +106,7 @@ def _sha256(path: Path) -> str:
 
 
 def _duration(path: Path) -> float:
-    out = subprocess.run(
+    out = run_process(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "csv=p=0", str(path)],
         capture_output=True, text=True, timeout=60, check=True,
@@ -115,7 +115,7 @@ def _duration(path: Path) -> float:
 
 
 def _to_pcm16k(src: Path, dst: Path) -> None:
-    subprocess.run(
+    run_process(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
          "-ac", "1", "-ar", "16000", "-acodec", "pcm_s16le", str(dst)],
         capture_output=True, timeout=120, check=True,
@@ -133,13 +133,12 @@ def build_corpus(corpus_dir: Path) -> list[dict]:
             script.write_text(_SAPI_SCRIPT, encoding="ascii")
             text_file = corpus_dir / f"{name}.txt"
             text_file.write_text(text, encoding="utf-8")
-            subprocess.run(
+            run_process(
                 ["powershell.exe", "-NoProfile", "-NonInteractive",
                  "-ExecutionPolicy", "Bypass", "-File", str(script),
                  "-TextFile", str(text_file), "-OutWav", str(wav),
                  "-Voice", voice, "-Rate", str(rate)],
                 capture_output=True, timeout=120, check=True, env=env,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
         clips.append({
             "id": name, "path": str(wav), "reference": text,
@@ -409,7 +408,7 @@ def main(argv=None) -> int:
             versions[module] = __import__(module).__version__
         except Exception:
             versions[module] = "missing"
-    ffmpeg_version = subprocess.run(
+    ffmpeg_version = run_process(
         ["ffmpeg", "-hide_banner", "-version"], capture_output=True,
         text=True, timeout=30).stdout.splitlines()[0]
     evidence = {

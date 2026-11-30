@@ -27,12 +27,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from backend.subprocess_policy import run_process  # noqa: E402
+
 CLIPS_DIR = ROOT / "tests" / "clips"
 WIDTH, HEIGHT = 640, 360
 SECONDS = 6.0
@@ -109,7 +114,7 @@ def _encode(src: Path, start: float, captions, clean_out: Path,
               "-pix_fmt", "yuv420p", "-colorspace", "bt709",
               "-color_primaries", "bt709", "-color_trc", "bt709",
               "-color_range", "tv", "-threads", "1", "-an"]
-    subprocess.run(
+    run_process(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
          "-ss", f"{start:g}", "-t", f"{SECONDS:g}", "-i", str(src),
          "-filter_complex", graph,
@@ -120,10 +125,11 @@ def _encode(src: Path, start: float, captions, clean_out: Path,
 
 
 def _frames(path: Path) -> np.ndarray:
-    raw = subprocess.run(
+    raw = run_process(
         ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(path),
          "-f", "rawvideo", "-pix_fmt", "gray", "-"],
         check=True, capture_output=True, timeout=600,
+        max_output_bytes=512 * 1024 * 1024,
     ).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, HEIGHT, WIDTH)
 
@@ -167,10 +173,11 @@ def main(argv=None) -> int:
         burned_out = out_dir / f"real_{name}.mkv"
         _encode(src, spec["start"], spec["captions"], clean_out, burned_out,
                 crf=int(spec.get("crf", 18)))
-        fps_text = subprocess.run(
+        fps_text = run_process(
             ["ffprobe", "-v", "error", "-select_streams", "v:0",
              "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0",
              str(clean_out)], check=True, capture_output=True, text=True,
+            timeout=60,
         ).stdout.strip()
         num, den = (int(x) for x in fps_text.split("/"))
         report[name] = {
