@@ -240,6 +240,8 @@ def _tool_status(name: str, *, timeout: float) -> dict:
         return payload
     first = text.splitlines()[:1]
     payload["version"] = first[0] if first else ""
+    if not payload["version"].strip():
+        payload["error"] = f"{name} -version printed no banner"
     return payload
 
 
@@ -265,6 +267,7 @@ def d3d12_advertised_capabilities(
     filters: set[str],
     encoders: set[str],
     hwaccels: set[str],
+    version_error: str = "",
 ) -> dict:
     """Summarize FFmpeg's advertised Windows D3D12 surface.
 
@@ -272,6 +275,11 @@ def d3d12_advertised_capabilities(
     listed even when the installed display driver rejects a codec profile, so
     ``backend.encoder.probe_d3d12_encoder`` performs the authoritative
     byte-valid runtime smoke before the opt-in path is selected.
+
+    ``version_error`` is why ``ffmpeg -version`` produced no banner. The gate
+    still fails closed without a version, but the reason must say the read
+    failed: reporting "8.1 or newer is required" sent users with 9.0.1 off to
+    upgrade a build that was fine.
     """
     version = parse_ffmpeg_version(version_text)
     required_filters = ("scale_d3d12", "deinterlace_d3d12")
@@ -286,7 +294,9 @@ def d3d12_advertised_capabilities(
     }
     available = not any(missing.values())
     reasons = []
-    if missing["minimum_version"]:
+    if missing["minimum_version"] and not version and version_error:
+        reasons.append(f"FFmpeg version could not be read: {version_error}")
+    elif missing["minimum_version"]:
         reasons.append("FFmpeg 8.1 or newer is required")
     if missing["hwaccels"]:
         reasons.append("missing hwaccel: d3d12va")
@@ -299,6 +309,7 @@ def d3d12_advertised_capabilities(
         "available": available,
         "minimum_version": "8.1",
         "version": ".".join(str(part) for part in version) if version else "",
+        "version_error": "" if version else str(version_error or ""),
         "advertised_encoders": advertised_encoders,
         "advertised_filters": [
             name for name in required_filters if name in filters
@@ -451,6 +462,7 @@ def collect_ffmpeg_capability_profiles(*, timeout: float = 10.0) -> dict:
             filters=filters,
             encoders=encoders,
             hwaccels=hwaccels,
+            version_error=str(tools["ffmpeg"].get("error") or ""),
         ),
         "probe_errors": {
             "filters": filters_error,

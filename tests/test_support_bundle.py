@@ -299,6 +299,39 @@ class FfmpegProfileTests(unittest.TestCase):
         self.assertFalse(missing["available"])
         self.assertIn("8.1", missing["reason"])
 
+    def test_unreadable_version_is_not_reported_as_too_old(self):
+        # A loaded machine timed out `ffmpeg -version` on a 9.0.1 build and
+        # the D3D12 opt-in was skipped with "FFmpeg 8.1 or newer is
+        # required". Fail closed, but name the real reason.
+        from backend import encoder
+
+        listings = {
+            "-filters": " .. scale_d3d12 V->V x\n .. deinterlace_d3d12 V->V x\n",
+            "-encoders": " V....D h264_d3d12va D3D12VA h264 encoder\n",
+            "-hwaccels": "Hardware acceleration methods:\nd3d12va\n",
+        }
+
+        def run(command, **kwargs):
+            if command[-1] == "-version":
+                raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+            return subprocess.CompletedProcess(
+                command, 0, listings[command[-1]], "")
+
+        with mock.patch.object(
+            ffmpeg_profiles.shutil, "which", lambda name: name,
+        ), mock.patch.object(
+            ffmpeg_profiles, "run_process", side_effect=run,
+        ), mock.patch.object(encoder.sys, "platform", "win32"):
+            report = encoder.probe_d3d12_encoder("h264")
+
+        features = report["advertised_features"]
+        self.assertFalse(report["available"])
+        self.assertFalse(report["smoke_attempted"])
+        self.assertIn("could not be read", report["reason"])
+        self.assertNotIn("8.1 or newer is required", report["reason"])
+        self.assertIn("timed out", features["version_error"])
+        self.assertEqual(features["advertised_encoders"], ["h264_d3d12va"])
+
     def test_config_preflight_is_scoped_to_selected_options(self):
         payload = self._profiles(
             filters=" ..C loudnorm         A->A       EBU R128 loudness\n",
