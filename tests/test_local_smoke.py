@@ -71,6 +71,23 @@ class LocalSmokeTests(unittest.TestCase):
         self.assertIn("--input /in/movie.mp4", readme)
         self.assertIn("--entrypoint python vsr-pro tools/local_smoke.py", readme)
 
+    def test_container_ffmpeg_has_the_basic_profile_encoders(self):
+        # The image's FFmpeg was configured without libx264, so the CLI's
+        # default software encode stopped on "Unknown encoder 'libx264'".
+        # Both stages must fail the build if the encoder goes missing.
+        from backend import ffmpeg_profiles
+
+        dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+        build_stage, runtime_stage = dockerfile.split("\nFROM ", 1)
+        encoders = ffmpeg_profiles._PROFILE_DEFS["basic"]["encoders"]
+        self.assertTrue(encoders)
+        self.assertIn("--enable-gpl", build_stage)
+        for encoder in encoders:
+            self.assertIn(f"--enable-{encoder}", build_stage)
+            for stage in (build_stage, runtime_stage):
+                self.assertIn(f'-encoders | grep -q " {encoder} "', stage)
+        self.assertIn("libx264-164", runtime_stage)
+
     def test_runtime_facts_record_resolved_version_and_providers(self):
         fake_ort = SimpleNamespace(
             __version__="1.25.0",

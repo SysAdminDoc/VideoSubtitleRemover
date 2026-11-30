@@ -8,6 +8,7 @@ RUN apt-get update \
         build-essential \
         ca-certificates \
         curl \
+        libx264-dev \
         pkg-config \
         xz-utils \
     && curl -fsSL "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" \
@@ -24,9 +25,12 @@ RUN apt-get update \
         --disable-doc \
         --disable-ffplay \
         --disable-x86asm \
+        --enable-gpl \
+        --enable-libx264 \
     && make -j2 \
     && make install \
     && ffmpeg -version | grep -q "^ffmpeg version ${FFMPEG_VERSION}" \
+    && ffmpeg -hide_banner -encoders | grep -q " libx264 " \
     && ffprobe -version | grep -q "^ffprobe version ${FFMPEG_VERSION}" \
     && rm -rf /var/lib/apt/lists/* /tmp/ffmpeg.tar.xz /tmp/ffmpeg-src
 
@@ -48,7 +52,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libgl1 \
         libglib2.0-0 \
+        libx264-164 \
     && ffmpeg -version | grep -q "^ffmpeg version 9.0.1" \
+    && ffmpeg -hide_banner -encoders | grep -q " libx264 " \
     && ffprobe -version | grep -q "^ffprobe version 9.0.1" \
     && rm -rf /var/lib/apt/lists/*
 
