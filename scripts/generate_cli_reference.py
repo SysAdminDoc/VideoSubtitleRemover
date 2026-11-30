@@ -139,18 +139,28 @@ def _replace_section(text: str, begin: str, end: str, replacement: str) -> str:
     return text[:start] + replacement + text[finish:]
 
 
+def _match_newlines(block: str, text: str) -> str:
+    """Give a generated block the README's own line ending.
+
+    README.md is stored with CRLF, and splicing an LF block into it made the
+    drift check fail on every checkout even when the tables matched.
+    """
+    newline = "\r\n" if "\r\n" in text else "\n"
+    return block.replace("\r\n", "\n").replace("\n", newline)
+
+
 def render_readme(current: str) -> str:
     updated = _replace_section(
         current,
         CLI_BEGIN,
         CLI_END,
-        render_cli_reference(_cli_payload()),
+        _match_newlines(render_cli_reference(_cli_payload()), current),
     )
     return _replace_section(
         updated,
         CONFIG_BEGIN,
         CONFIG_END,
-        render_config_reference(),
+        _match_newlines(render_config_reference(), current),
     )
 
 
