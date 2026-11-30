@@ -80,16 +80,25 @@ def ffmpeg_whisper_available(ffmpeg: str = "ffmpeg") -> bool:
     )
 
 
+def _backslash_escape(value: str, specials: str) -> str:
+    return "".join(f"\\{char}" if char in specials else char for char in value)
+
+
 def _escape_filter_value(value: str) -> str:
-    """Escape a string for use as an FFmpeg filter option value."""
-    escaped = str(value).replace("\\", "\\\\")
-    for char in (":", "'", ",", ";", "[", "]"):
-        escaped = escaped.replace(char, f"\\{char}")
-    return escaped
+    """Escape a string for use as an option value inside an ``-af`` graph.
+
+    FFmpeg unescapes a filtergraph option value twice: the filtergraph
+    parser first (which splits on ``[ ] , ;``), then the filter's own
+    option parser (which splits on ``:``). Escaping for only one level
+    lets the graph parser strip the backslash before a Windows drive
+    colon, so every absolute Windows path reached the option parser with
+    a bare colon and split into a model named ``C``.
+    """
+    option_level = _backslash_escape(str(value), "\\':")
+    return _backslash_escape(option_level, "\\'[],;")
 
 
-def _unescape_filter_value(value: str) -> str:
-    """Inverse of `_escape_filter_value`, used by tests and diagnostics."""
+def _single_unescape(value: str) -> str:
     out = []
     escaped = False
     for char in value:
@@ -103,6 +112,11 @@ def _unescape_filter_value(value: str) -> str:
     if escaped:
         out.append("\\")
     return "".join(out)
+
+
+def _unescape_filter_value(value: str) -> str:
+    """Inverse of `_escape_filter_value`, used by tests and diagnostics."""
+    return _single_unescape(_single_unescape(value))
 
 
 def _build_ffmpeg_whisper_filter(
@@ -128,7 +142,9 @@ def _build_ffmpeg_whisper_filter(
     if vad_model and 0.0 < vad_threshold < 1.0:
         options.append(f"vad_threshold={vad_threshold:g}")
     if min_speech_duration > 0:
-        options.append(f"min_speech_duration={min_speech_duration:g}")
+        # The filter names this vad_min_speech_duration; the bare name is
+        # rejected at init and failed the whole transcription.
+        options.append(f"vad_min_speech_duration={min_speech_duration:g}")
     return (
         "aformat=sample_rates=16000:channel_layouts=mono,"
         f"whisper={':'.join(options)}"
@@ -244,6 +260,29 @@ def run_ffmpeg_whisper_segments(
         return parse_srt_segments(out_path.read_text(encoding="utf-8", errors="replace"))
 
 
+def _read_pcm16_mono_16k(audio_path: str):
+    """Return float32 samples for a 16 kHz mono PCM16 WAV, else None.
+
+    faster-whisper decodes a path with PyAV and passes ``metadata_errors``,
+    which current PyAV rejects, so handing it a path failed every run.
+    `extract_audio_to_temp` already wrote exactly this format with FFmpeg,
+    so the samples go over as an array and PyAV is never involved.
+    """
+    import wave
+
+    try:
+        import numpy as np
+        with wave.open(str(audio_path), "rb") as handle:
+            if (handle.getnchannels() != 1 or handle.getsampwidth() != 2
+                    or handle.getframerate() != 16000
+                    or handle.getcomptype() != "NONE"):
+                return None
+            raw = handle.readframes(handle.getnframes())
+    except (ImportError, OSError, EOFError, wave.Error):
+        return None
+    return np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+
+
 def run_whisper_segments(audio_path: str, model_size: str = "tiny",
                           language: Optional[str] = None,
                           compute_type: str = "int8") -> Optional[List[Tuple[float, float, str]]]:
@@ -251,8 +290,11 @@ def run_whisper_segments(audio_path: str, model_size: str = "tiny",
     timings. Returns None when faster-whisper is missing or the run
     fails so the caller can fall back to the OCR-only path.
 
-    `compute_type="int8"` is the CPU-friendly default; pass "float16"
-    when running on a CUDA box.
+    Runs on the CPU on purpose. ``device="auto"`` picks CUDA whenever the
+    driver exposes a GPU, but the ctranslate2 wheel ships no cuBLAS, so
+    on an ordinary NVIDIA machine the first call failed and the next one
+    in the same process hung with no timeout. Speech timing from a small
+    model is cheap on the CPU and leaves VRAM to OCR and inpainting.
     """
     if not Path(audio_path).is_file():
         logger.warning(f"Whisper input audio missing: {audio_path}")
@@ -271,8 +313,10 @@ def run_whisper_segments(audio_path: str, model_size: str = "tiny",
         )
         return None
     try:
-        model = WhisperModel(model_size, device="auto", compute_type=compute_type)
-        segments, _info = model.transcribe(audio_path, language=language)
+        model = WhisperModel(model_size, device="cpu", compute_type=compute_type)
+        samples = _read_pcm16_mono_16k(audio_path)
+        audio = samples if samples is not None else audio_path
+        segments, _info = model.transcribe(audio, language=language)
         out: List[Tuple[float, float, str]] = []
         for seg in segments:
             text = (seg.text or "").strip()

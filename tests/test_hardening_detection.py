@@ -277,8 +277,10 @@ class WhisperFallbackTests(unittest.TestCase):
             language="en",
             queue_seconds=3.0,
         )
-        self.assertIn(r"model=C\:\\models\\ggml-base.en.bin", expr)
-        self.assertIn(r"destination=C\:\\Temp\\whisper.srt", expr)
+        # Two levels: the option parser needs C\: and the graph parser
+        # needs that backslash doubled again.
+        self.assertIn(r"model=C\\:\\\\models\\\\ggml-base.en.bin", expr)
+        self.assertIn(r"destination=C\\:\\\\Temp\\\\whisper.srt", expr)
 
     def test_ffmpeg_whisper_filter_includes_vad_options(self):
         from backend import whisper_fallback as _wf
@@ -291,7 +293,7 @@ class WhisperFallbackTests(unittest.TestCase):
         )
         self.assertIn("vad_model=", expr)
         self.assertIn("vad_threshold=0.6", expr)
-        self.assertIn("min_speech_duration=0.25", expr)
+        self.assertIn("vad_min_speech_duration=0.25", expr)
 
     def test_ffmpeg_whisper_filter_omits_vad_when_empty(self):
         from backend import whisper_fallback as _wf
@@ -344,6 +346,144 @@ class WhisperFallbackTests(unittest.TestCase):
                         ),
                         [(0.0, 1.0, "speech")],
                     )
+
+    @staticmethod
+    def _real_ffmpeg():
+        import shutil as _shutil
+        return _shutil.which("ffmpeg")
+
+    def test_escaped_windows_path_survives_the_real_filtergraph_parser(self):
+        """An -af value is unescaped twice: once by the filtergraph parser
+        and once by the filter's option parser. A path escaped for only one
+        of them loses its drive colon to the option split."""
+        import subprocess as _subprocess
+        from backend import whisper_fallback as _wf
+        ffmpeg = self._real_ffmpeg()
+        if not ffmpeg:
+            self.skipTest("ffmpeg not on PATH")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            odd_dir = Path(tmpdir) / "odd, dir; [x] it's"
+            odd_dir.mkdir()
+            target = odd_dir / "meta.txt"
+            if os.name == "nt":
+                self.assertEqual(str(target)[1], ":")
+            filt = (
+                "ametadata=mode=print:file="
+                + _wf._escape_filter_value(str(target))
+            )
+            result = _subprocess.run(
+                [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostats",
+                 "-f", "lavfi", "-i", "sine=frequency=440:duration=0.1",
+                 "-af", filt, "-f", "null", "-"],
+                capture_output=True, text=True, timeout=60,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(target.is_file(), result.stderr)
+
+    def test_built_whisper_options_exist_in_the_real_filter(self):
+        import re as _re
+        import subprocess as _subprocess
+        from backend import whisper_fallback as _wf
+        ffmpeg = self._real_ffmpeg()
+        if not ffmpeg or not _wf.ffmpeg_whisper_available(ffmpeg):
+            self.skipTest("ffmpeg with the whisper filter not on PATH")
+        help_text = _subprocess.run(
+            [ffmpeg, "-hide_banner", "-h", "filter=whisper"],
+            capture_output=True, text=True, timeout=60,
+        ).stdout
+        known = set(_re.findall(r"(?m)^\s{2,}([a-z_]+)\s+<", help_text))
+        self.assertIn("model", known)
+        expr = _wf._build_ffmpeg_whisper_filter(
+            "/models/ggml-base.bin",
+            "/tmp/whisper.srt",
+            language="en",
+            vad_model="/models/silero.bin",
+            vad_threshold=0.6,
+            min_speech_duration=0.25,
+        )
+        args = expr.split(",whisper=", 1)[1]
+        used = {
+            part.split("=", 1)[0]
+            for part in _re.split(r"(?<!\\):", args)
+        }
+        self.assertEqual(used - known, set())
+
+    def test_faster_whisper_gets_samples_not_a_path_pyav_must_open(self):
+        """faster-whisper decodes a path through PyAV with a keyword PyAV
+        no longer accepts, so every transcription failed. The extracted
+        16 kHz PCM WAV is read here and handed over as samples."""
+        import wave
+        from unittest import mock
+        from backend import whisper_fallback as _wf
+
+        samples = np.array([0, 16384, -16384, 32767, -32768, 8], dtype="<i2")
+        seen = {}
+
+        class FakeModel:
+            def __init__(self, size, device, compute_type):
+                seen["size"] = size
+
+            def transcribe(self, audio, language=None):
+                if isinstance(audio, str):
+                    # What faster-whisper 1.2.1 on PyAV 19 really raises.
+                    raise TypeError(
+                        "open() got an unexpected keyword argument "
+                        "'metadata_errors'")
+                seen["audio"] = audio
+                seg = SimpleNamespace(start=0.5, end=1.25, text=" hello ")
+                return iter([seg]), None
+
+        fake = types.ModuleType("faster_whisper")
+        fake.WhisperModel = FakeModel
+        with tempfile.TemporaryDirectory() as tmpdir:
+            wav_path = Path(tmpdir) / "whisper_audio.wav"
+            with wave.open(str(wav_path), "wb") as handle:
+                handle.setnchannels(1)
+                handle.setsampwidth(2)
+                handle.setframerate(16000)
+                handle.writeframes(samples.tobytes())
+            with mock.patch.dict(sys.modules, {"faster_whisper": fake}), \
+                    mock.patch.object(_wf, "_module_can_import",
+                                      return_value=True):
+                result = _wf.run_whisper_segments(str(wav_path), "tiny", "en")
+
+        self.assertEqual(result, [(0.5, 1.25, "hello")])
+        audio = seen["audio"]
+        self.assertEqual(audio.dtype, np.float32)
+        np.testing.assert_allclose(audio, samples.astype(np.float32) / 32768.0)
+
+    def test_faster_whisper_runs_on_cpu_even_when_a_gpu_is_visible(self):
+        """device="auto" picks CUDA whenever the driver shows a GPU, but the
+        ctranslate2 wheel ships no cuBLAS: the first call failed and the
+        next one in the same process hung. Timing needs only the CPU."""
+        from unittest import mock
+        from backend import whisper_fallback as _wf
+
+        seen = {}
+
+        class FakeModel:
+            def __init__(self, size, device, compute_type):
+                seen["device"] = device
+                seen["compute_type"] = compute_type
+
+            def transcribe(self, audio, language=None):
+                if seen["device"] != "cpu":
+                    raise RuntimeError(
+                        "Library cublas64_12.dll is not found or cannot "
+                        "be loaded")
+                return iter([SimpleNamespace(start=0.0, end=1.0, text="a")]), None
+
+        fake = types.ModuleType("faster_whisper")
+        fake.WhisperModel = FakeModel
+        with tempfile.TemporaryDirectory() as tmpdir:
+            media = Path(tmpdir) / "audio.wav"
+            media.write_bytes(b"not a wav")
+            with mock.patch.dict(sys.modules, {"faster_whisper": fake}), \
+                    mock.patch.object(_wf, "_module_can_import",
+                                      return_value=True):
+                result = _wf.run_whisper_segments(str(media))
+        self.assertEqual(result, [(0.0, 1.0, "a")])
+        self.assertEqual(seen, {"device": "cpu", "compute_type": "int8"})
 
     def test_processing_config_normalizes_whisper_backend_fields(self):
         cfg = processor.normalize_processing_config(
