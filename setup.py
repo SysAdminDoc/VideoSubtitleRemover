@@ -1091,7 +1091,14 @@ exit 1
 
     # macOS and Linux. Written with LF endings whatever the host, because a
     # CR on the shebang line makes the shell refuse the whole file, and
-    # marked executable so Finder runs it on a double-click.
+    # marked executable so Finder runs it on a double-click. Replaced rather
+    # than rewritten: macOS quarantines every file unpacked from a downloaded
+    # ZIP, the flag survives an in-place rewrite, and Finder won't run a
+    # quarantined launcher. A file Python creates carries no flag.
+    try:
+        os.remove(POSIX_LAUNCHER)
+    except FileNotFoundError:
+        pass
     with open(POSIX_LAUNCHER, "w", newline="\n") as f:
         f.write(POSIX_LAUNCHER_CONTENT)
     try:

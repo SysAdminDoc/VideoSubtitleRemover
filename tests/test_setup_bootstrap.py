@@ -497,6 +497,25 @@ class PythonCudaWheelGuardTests(unittest.TestCase):
         self.assertIn("scripts\\setup_splash.py", tracked["Run_VSR_Pro.bat"])
         self.assertIn("VSR_SETUP_PROGRESS_FILE", tracked["Run_VSR_Pro.bat"])
 
+    def test_posix_launcher_is_replaced_not_rewritten_in_place(self):
+        # macOS flags every file unpacked from a downloaded ZIP as
+        # quarantined, and the flag survives an in-place rewrite. A launcher
+        # still carrying it won't run on a double-click, so setup must make a
+        # new file. A hard-linked twin shows which one happened.
+        old_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                Path("Run_VSR_Pro.command").write_text("stale\n", encoding="utf-8")
+                os.link("Run_VSR_Pro.command", "twin.command")
+                with mock.patch("builtins.print"):
+                    self.setup_mod.create_launcher()
+                self.assertEqual(Path("twin.command").read_text(encoding="utf-8"), "stale\n")
+                self.assertTrue(
+                    Path("Run_VSR_Pro.command").read_bytes().startswith(b"#!/bin/sh\n"))
+            finally:
+                os.chdir(old_cwd)
+
     def test_setup_script_has_no_stdin_prompt(self):
         root = Path(__file__).resolve().parents[1]
         source = (root / "setup.py").read_text(encoding="utf-8")
