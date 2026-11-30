@@ -25,6 +25,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import threading
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -55,6 +56,11 @@ WINDOWS_ML_BRIDGE_MODULE = "winui3.microsoft.windows.ai.machinelearning"
 WINDOWS_ML_BOOTSTRAP_MODULE = (
     "winui3.microsoft.windows.applicationmodel.dynamicdependency.bootstrap"
 )
+WINDOWS_ML_READY_TIMEOUT = 60.0
+
+# name -> plugin library path, so a second probe in the same process does
+# not ask ONNX Runtime to register a library it already holds.
+_REGISTERED_EP_LIBRARIES: Dict[str, str] = {}
 
 
 class OnnxModelInfoError(ValueError):
@@ -630,22 +636,91 @@ def _distribution_version(name: str) -> Optional[str]:
         return None
 
 
-def _complete_async_operation(operation) -> None:
+def _complete_async_operation(operation, timeout: Optional[float] = None):
+    """Wait for a WinRT async operation and return its result.
+
+    With *timeout* the wait runs on a daemon thread, so an operation that
+    never completes cannot hang the caller: it is cancelled and
+    ``TimeoutError`` is raised instead.
+    """
     if operation is None:
-        return
-    if hasattr(operation, "get"):
-        operation.get()
-        return
-    if hasattr(operation, "result"):
-        operation.result()
-        return
+        return None
+    waiter = _first_callable(operation, "get", "result")
+    if waiter is None:
+        try:
+            import inspect
+            import asyncio
+            if inspect.isawaitable(operation):
+                return asyncio.run(operation)
+        except RuntimeError:
+            logger.debug("Windows ML async registration skipped inside running loop")
+        return None
+    if timeout is None:
+        return waiter()
+    box: Dict[str, object] = {}
+
+    def wait() -> None:
+        try:
+            box["value"] = waiter()
+        except Exception as exc:  # re-raised on the calling thread below
+            box["error"] = exc
+
+    worker = threading.Thread(target=wait, name="vsr-windows-ml-wait", daemon=True)
+    worker.start()
+    worker.join(timeout)
+    if worker.is_alive():
+        cancel = getattr(operation, "cancel", None)
+        if callable(cancel):
+            try:
+                cancel()
+            except Exception as exc:
+                logger.debug(f"Windows ML operation cancel failed: {exc}")
+        raise TimeoutError(
+            f"Windows ML operation did not finish within {timeout:g} s")
+    if "error" in box:
+        raise box["error"]  # type: ignore[misc]
+    return box.get("value")
+
+
+def _first_callable(owner, *names):
+    for name in names:
+        candidate = getattr(owner, name, None)
+        if callable(candidate):
+            return candidate
+    return None
+
+
+def _first_attr(owner, *names):
+    for name in names:
+        value = getattr(owner, name, None)
+        if value is not None:
+            return value
+    return None
+
+
+def _enum_key(value) -> str:
+    """``NOT_READY``, ``NotReady`` and ``Enum.NOT_READY`` all give ``NOTREADY``."""
+    text = getattr(value, "name", None)
+    if text is None:
+        text = "" if value is None else str(value)
+    return str(text).rsplit(".", 1)[-1].replace("_", "").upper()
+
+
+def _device_facts(item) -> dict:
+    # ONNX Runtime calls the hardware ``device``. Reading ``hardware_device``
+    # (which nothing provides) left every device type blank.
+    hardware = _first_attr(item, "device", "hardware_device")
+    metadata = getattr(hardware, "metadata", None) or {}
     try:
-        import inspect
-        import asyncio
-        if inspect.isawaitable(operation):
-            asyncio.run(operation)
-    except RuntimeError:
-        logger.debug("Windows ML async registration skipped inside running loop")
+        description = str(dict(metadata).get("Description", ""))
+    except Exception:
+        description = ""
+    return {
+        "epName": str(getattr(item, "ep_name", "")),
+        "deviceType": str(getattr(hardware, "type", "")).rsplit(".", 1)[-1],
+        "vendor": str(getattr(hardware, "vendor", "") or ""),
+        "description": description,
+    }
 
 
 def _ep_devices(ort_module) -> list[dict]:
@@ -655,11 +730,7 @@ def _ep_devices(ort_module) -> list[dict]:
     devices = []
     try:
         for item in get_devices():
-            hardware = getattr(item, "hardware_device", None)
-            devices.append({
-                "epName": str(getattr(item, "ep_name", "")),
-                "deviceType": str(getattr(hardware, "type", "")),
-            })
+            devices.append(_device_facts(item))
     except Exception as exc:
         logger.debug(f"Windows ML EP device probe failed: {exc}")
     return devices
@@ -669,7 +740,9 @@ def _ep_devices(ort_module) -> list[dict]:
 def _windows_app_sdk_context(bootstrap_module):
     initialize = getattr(bootstrap_module, "initialize", None)
     options_type = getattr(bootstrap_module, "InitializeOptions", None)
-    option = getattr(options_type, "ON_NO_MATCH_SHOW_UI", None)
+    # Never ON_NO_MATCH_SHOW_UI: a missing Windows App SDK runtime has to
+    # fail this probe quietly, not put an installer prompt on the screen.
+    option = getattr(options_type, "NONE", None)
     if not callable(initialize):
         yield False
         return
@@ -681,17 +754,104 @@ def _windows_app_sdk_context(bootstrap_module):
         yield True
 
 
-def _register_windows_ml_eps(ml_module) -> bool:
+def _register_windows_ml_eps(ml_module, ort_module,
+                             timeout: float = WINDOWS_ML_READY_TIMEOUT) -> dict:
+    """Make the catalog's certified execution providers usable from Python.
+
+    The Python projection is snake_case (``get_default``,
+    ``find_all_providers``); the PascalCase names are kept as a fallback.
+    Python's onnxruntime does not see providers the catalog registers on its
+    own, so each one is readied and its plugin library handed to
+    ``onnxruntime.register_execution_provider_library``. Providers that are
+    not installed, or not certified, are skipped: readying one of those
+    starts a Store download, which is not a probe's call to make and was
+    seen to never finish.
+    """
+    outcome: Dict[str, list] = {"registered": [], "skipped": [], "errors": []}
     catalog_type = getattr(ml_module, "ExecutionProviderCatalog", None)
-    get_default = getattr(catalog_type, "GetDefault", None)
-    if not callable(get_default):
-        return False
+    get_default = _first_callable(catalog_type, "get_default", "GetDefault")
+    register_library = getattr(
+        ort_module, "register_execution_provider_library", None)
+    if get_default is None:
+        outcome["errors"].append("ExecutionProviderCatalog.get_default is missing")
+        return outcome
+    if not callable(register_library):
+        outcome["errors"].append(
+            "this onnxruntime cannot register execution provider libraries")
+        return outcome
     catalog = get_default()
-    register = getattr(catalog, "RegisterCertifiedAsync", None)
-    if not callable(register):
-        return False
-    _complete_async_operation(register())
-    return True
+    find_all = _first_callable(catalog, "find_all_providers", "FindAllProviders")
+    if find_all is None:
+        outcome["errors"].append(
+            "ExecutionProviderCatalog.find_all_providers is missing")
+        return outcome
+    for provider in find_all():
+        name = str(_first_attr(provider, "name", "Name") or "")
+        state = _enum_key(_first_attr(provider, "ready_state", "ReadyState"))
+        certification = _enum_key(
+            _first_attr(provider, "certification", "Certification"))
+        if state == "NOTPRESENT" or certification != "CERTIFIED":
+            outcome["skipped"].append(
+                f"{name} ({state.lower() or 'unknown'}, "
+                f"{certification.lower() or 'unknown'})")
+            continue
+        try:
+            if state != "READY":
+                ensure = _first_callable(
+                    provider, "ensure_ready_async", "EnsureReadyAsync")
+                if ensure is None:
+                    raise RuntimeError("provider has no ensure_ready_async")
+                ready = _complete_async_operation(ensure(), timeout)
+                status = _enum_key(_first_attr(ready, "status", "Status"))
+                if ready is not None and status != "SUCCESS":
+                    detail = _first_attr(
+                        ready, "diagnostic_text", "DiagnosticText") or ""
+                    raise RuntimeError(
+                        f"ensure_ready ended {status.lower()} {detail}".strip())
+            path = str(_first_attr(provider, "library_path", "LibraryPath") or "")
+            if not path:
+                raise RuntimeError("no library path after ensure_ready")
+            if _REGISTERED_EP_LIBRARIES.get(name) != path:
+                register_library(name, path)
+                _REGISTERED_EP_LIBRARIES[name] = path
+            outcome["registered"].append(name)
+        except Exception as exc:
+            outcome["errors"].append(f"{name}: {exc}")
+    return outcome
+
+
+def _run_device_smokes(ort_module, model_path: Path) -> list[dict]:
+    """Run the identity model once per non-CPU EP device ONNX Runtime lists.
+
+    Plugin providers (OpenVINO, TensorRT-RTX) never appear in
+    ``get_available_providers``, so the provider-list smoke alone only ever
+    proved the CPU. Each device gets its own session through
+    ``SessionOptions.add_provider_for_devices``.
+    """
+    get_devices = getattr(ort_module, "get_ep_devices", None)
+    options_type = getattr(ort_module, "SessionOptions", None)
+    if not callable(get_devices) or options_type is None:
+        return []
+    results = []
+    payload = np.array([3.0], dtype=np.float32)
+    for item in get_devices():
+        facts = _device_facts(item)
+        if facts["epName"] == "CPUExecutionProvider":
+            continue
+        try:
+            options = options_type()
+            options.add_provider_for_devices([item], {})
+            session = ort_module.InferenceSession(
+                str(model_path), sess_options=options)
+            output = session.run(None, {"x": payload})[0]
+            facts["passed"] = bool(np.allclose(output, payload))
+            if hasattr(session, "get_providers"):
+                facts["activeProviders"] = list(session.get_providers())
+        except Exception as exc:
+            facts["passed"] = False
+            facts["error"] = str(exc)[:300]
+        results.append(facts)
+    return results
 
 
 def _run_windows_ml_smoke(ort_module,
@@ -716,6 +876,7 @@ def _run_windows_ml_smoke(ort_module,
             "passed": ok,
             "requestedProviders": selected,
             "activeProviders": actual,
+            "devices": _run_device_smokes(ort_module, model_path),
         }
 
 
@@ -752,6 +913,8 @@ def collect_windows_ml_probe(
         "epDevicesBeforeRegister": [],
         "epDevicesAfterRegister": [],
         "registeredCertifiedProviders": False,
+        "registeredProviders": [],
+        "skippedProviders": [],
         "smoke": {"attempted": False, "passed": False},
         "decision": "unknown",
         "reason": "",
@@ -806,13 +969,28 @@ def collect_windows_ml_probe(
             if bootstrap is not None else contextlib.nullcontext(False)
         )
         with context:
-            result["registeredCertifiedProviders"] = _register_windows_ml_eps(
-                ml_module)
+            outcome = _register_windows_ml_eps(ml_module, ort_module)
+            result["registeredProviders"] = outcome["registered"]
+            result["skippedProviders"] = outcome["skipped"]
+            result["registeredCertifiedProviders"] = bool(outcome["registered"])
+            result["errors"].extend(
+                f"Windows ML provider registration failed: {error}"
+                for error in outcome["errors"])
             result["epDevicesAfterRegister"] = _ep_devices(ort_module)
+            # Sessions on a plugin provider need its framework package in
+            # the process graph, so the smoke runs inside the bootstrap.
+            if run_smoke:
+                result["smoke"] = {"attempted": True, "passed": False}
+                try:
+                    smoke = _run_windows_ml_smoke(ort_module, providers, temp_dir)
+                    result["smoke"] = {"attempted": True, **smoke}
+                except Exception as exc:
+                    result["errors"].append(
+                        f"Windows ML smoke inference failed: {exc}")
     except Exception as exc:
         result["errors"].append(f"Windows ML provider registration failed: {exc}")
 
-    if run_smoke:
+    if run_smoke and not result["smoke"].get("attempted"):
         result["smoke"] = {"attempted": True, "passed": False}
         try:
             smoke = _run_windows_ml_smoke(ort_module, providers, temp_dir)
@@ -820,13 +998,20 @@ def collect_windows_ml_probe(
         except Exception as exc:
             result["errors"].append(f"Windows ML smoke inference failed: {exc}")
 
+    accelerated = [
+        f"{item.get('epName')} ({item.get('deviceType')})"
+        for item in result["smoke"].get("devices") or []
+        if item.get("passed")
+    ]
     if result.get("smoke", {}).get("passed"):
         result.update({
             "decision": "candidate",
             "reason": (
                 "Windows ML Python bridge imported and ONNX Runtime executed "
-                "a tiny identity model; migration still needs real-model "
-                "benchmarking."
+                "a tiny identity model"
+                + (f" on {', '.join(accelerated)}" if accelerated else
+                   " on the CPU only")
+                + "; migration still needs real-model benchmarking."
             ),
         })
     else:
@@ -858,10 +1043,20 @@ def print_windows_ml_probe_report(status: Optional[dict] = None) -> None:
     if after:
         print("  EP devices after registration:")
         for item in after:
-            print(f"    - {item.get('epName')} ({item.get('deviceType')})")
+            print(f"    - {item.get('epName')} ({item.get('deviceType')})"
+                  + (f" {item.get('description')}" if item.get("description") else ""))
+    registered = status.get("registeredProviders") or []
+    skipped = status.get("skippedProviders") or []
+    print(f"  Registered from the catalog: {', '.join(registered) or 'none'}")
+    if skipped:
+        print(f"  Skipped (not installed or not certified): {', '.join(skipped)}")
     smoke = status.get("smoke") or {}
     print(f"  Smoke: attempted={smoke.get('attempted')} passed={smoke.get('passed')}")
     if smoke.get("activeProviders"):
         print(f"  Smoke providers: {', '.join(smoke.get('activeProviders') or [])}")
+    for item in smoke.get("devices") or []:
+        outcome = "passed" if item.get("passed") else (
+            f"failed: {item.get('error') or 'wrong output'}")
+        print(f"  Device smoke {item.get('epName')} ({item.get('deviceType')}): {outcome}")
     for error in status.get("errors") or []:
         print(f"  Warning: {error}")
